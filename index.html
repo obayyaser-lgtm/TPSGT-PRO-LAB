@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELab Pro — أبي ياسر</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   ROOT VARIABLES — DARK THEME DEFAULT
+═══════════════════════════════════════ */
+:root{
+  --bg0:#07090e; --bg1:#0d1018; --bg2:#131820;
+  --bg3:#1a2230; --bg4:#202a3a;
+  --br1:#1c2535; --br2:#2a3a50; --br3:#3a5270;
+  --tx1:#e4eaf5; --tx2:#7a92b0; --tx3:#3a5070; --tx4:#1e3045;
+  --ac1:#00ffcc; --ac2:#3399ff; --ac3:#ff3333;
+  --ac4:#00cc55; --ac5:#ffcc00; --ac6:#ff6600; --ac7:#cc44ff;
+  --glow1:0 0 10px rgba(0,255,204,.7),0 0 25px rgba(0,255,204,.3);
+  --glow2:0 0 10px rgba(51,153,255,.7),0 0 25px rgba(51,153,255,.3);
+  --glow3:0 0 10px rgba(255,51,51,.8),0 0 25px rgba(255,51,51,.4);
+  --glow4:0 0 10px rgba(0,204,85,.7),0 0 25px rgba(0,204,85,.3);
+  --glow5:0 0 10px rgba(255,204,0,.7),0 0 25px rgba(255,204,0,.3);
+  --seg-r:#ff2200; --seg-g:#00ff66; --seg-b:#0088ff; --seg-y:#ffdd00;
+  --board-bg:#09090f;
+  --board-dot:rgba(30,60,100,.35);
+  --sh1:inset 0 0 30px rgba(0,0,0,.6),0 4px 20px rgba(0,0,0,.6);
+  --tr:.22s ease;
+}
+body.light{
+  --bg0:#e8eef8; --bg1:#f0f4fb; --bg2:#ffffff;
+  --bg3:#edf2fa; --bg4:#dde6f5;
+  --br1:#ccd8ea; --br2:#aabdd4; --br3:#7aaac8;
+  --tx1:#0f1e30; --tx2:#3a5875; --tx3:#7aaccc; --tx4:#aac8e0;
+  --ac1:#007acc; --ac2:#1155bb; --ac3:#cc1100;
+  --ac4:#007733; --ac5:#aa7700; --ac6:#cc4400; --ac7:#7722cc;
+  --glow1:0 0 6px rgba(0,122,204,.4); --glow2:0 0 6px rgba(17,85,187,.4);
+  --glow3:0 0 6px rgba(204,17,0,.4);  --glow4:0 0 6px rgba(0,119,51,.4);
+  --glow5:0 0 6px rgba(170,119,0,.4);
+  --seg-r:#cc1100; --seg-g:#005522; --seg-b:#0055bb; --seg-y:#774400;
+  --board-bg:#e0e8f5;
+  --board-dot:rgba(100,150,220,.3);
+  --sh1:0 2px 12px rgba(0,0,0,.1),inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Tajawal',sans-serif;background:var(--bg0);color:var(--tx1);display:flex;flex-direction:column;transition:background var(--tr),color var(--tr)}
+
+/* ═══════════ BOOT ═══════════ */
+#boot{position:fixed;inset:0;background:linear-gradient(135deg,#020508,#060c18);z-index:9999;display:flex;align-items:center;justify-content:center}
+.bt-wrap{text-align:center;padding:40px}
+.bt-logo{font-family:'Orbitron',sans-serif;font-size:68px;font-weight:900;color:#00ffcc;text-shadow:0 0 30px rgba(0,255,204,.8);letter-spacing:4px;line-height:1}
+.bt-logo span{color:#3399ff}.bt-logo em{font-style:normal;color:#ff3333;font-size:32px;display:block;letter-spacing:10px;margin-top:4px}
+.bt-dev{font-size:13px;color:#3a5060;font-family:'Share Tech Mono';letter-spacing:3px;margin:10px 0 4px}
+.bt-sub{font-size:11px;color:#1e3045;letter-spacing:2px;margin-bottom:28px}
+.bt-bar-o{width:100%;height:4px;background:#0a1020;border-radius:2px;overflow:hidden;border:1px solid #1a2535;margin-bottom:10px}
+.bt-bar-f{height:100%;width:0;background:linear-gradient(90deg,#00ffcc,#3399ff);border-radius:2px;transition:width .3s}
+.bt-msg{font-family:'Share Tech Mono';font-size:11px;color:#2a3a50}
+
+/* ═══════════ MODE SELECT ═══════════ */
+#modescreen{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:20px 0}
+.ms-bg{position:fixed;inset:0;background:var(--bg0);transition:background var(--tr)}
+.ms-wrap{position:relative;z-index:1;text-align:center;max-width:900px;width:100%;padding:20px}
+.ms-logo{font-family:'Orbitron',sans-serif;font-size:38px;font-weight:900;color:var(--ac1);text-shadow:var(--glow1);letter-spacing:3px}
+.ms-logo span{color:var(--ac2)}.ms-logo em{font-style:normal;color:var(--ac3);font-size:18px;display:block;letter-spacing:8px}
+.ms-dev{font-size:12px;color:var(--tx3);font-family:'Share Tech Mono';letter-spacing:2px;margin:6px 0 2px}
+.ms-h{font-size:20px;font-weight:700;color:var(--tx1);margin:10px 0 2px}
+.ms-sub{font-size:12px;color:var(--tx3);font-family:'Share Tech Mono';letter-spacing:2px;margin-bottom:24px}
+.ms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.ms-card{background:var(--bg2);border:1px solid var(--br1);border-radius:10px;padding:20px 14px;cursor:pointer;text-align:right;transition:all .25s;position:relative;overflow:hidden}
+.ms-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,204,.05),transparent);opacity:0;transition:opacity .25s}
+.ms-card:hover{border-color:var(--ac1);transform:translateY(-4px);box-shadow:0 8px 28px rgba(0,255,204,.12)}
+.ms-card:hover::before{opacity:1}
+.ms-card.feat{border-color:var(--br2)}
+.ms-card.feat:hover{border-color:var(--ac2);box-shadow:0 8px 28px rgba(51,153,255,.18)}
+.ms-icon{font-size:34px;margin-bottom:8px}
+.ms-ct{font-size:15px;font-weight:700;color:var(--tx1);margin-bottom:2px}
+.ms-cs{font-size:9px;color:var(--ac1);font-family:'Share Tech Mono';letter-spacing:1px;margin-bottom:6px}
+.ms-cd{font-size:11px;color:var(--tx2);line-height:1.6;margin-bottom:8px}
+.ms-cf{display:flex;gap:4px;flex-wrap:wrap}
+.ms-cf span{font-size:9px;padding:2px 6px;border-radius:3px;background:var(--bg3);border:1px solid var(--br1);color:var(--tx3);font-family:'Share Tech Mono'}
+.ms-arr{position:absolute;bottom:12px;left:14px;font-size:16px;color:var(--br2);transition:all .25s}
+.ms-card:hover .ms-arr{color:var(--ac1);left:18px}
+.ms-badge{position:absolute;top:10px;left:10px;background:var(--ac2);color:#fff;font-size:8px;padding:2px 6px;border-radius:8px;font-family:'Share Tech Mono'}
+.ms-foot{display:flex;justify-content:space-between;align-items:center}
+.ms-theme-btn{background:var(--bg3);border:1px solid var(--br1);padding:6px 14px;border-radius:5px;cursor:pointer;font-size:12px;color:var(--tx2);transition:all .2s;font-family:'Tajawal'}
+.ms-theme-btn:hover{border-color:var(--ac1);color:var(--tx1)}
+.ms-ver{font-family:'Share Tech Mono';font-size:9px;color:var(--tx4)}
+
+/* ═══════════ APP ═══════════ */
+#app{display:none;flex-direction:column;height:100vh}
+
+/* ═══════════ TOPBAR ═══════════ */
+.topbar{background:var(--bg1);border-bottom:2px solid var(--br1);padding:5px 12px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;z-index:100;transition:background var(--tr)}
+.tb-left{display:flex;align-items:center;gap:9px}
+.tb-back{background:none;border:1px solid var(--br1);color:var(--tx3);width:28px;height:28px;border-radius:4px;cursor:pointer;font-size:13px;transition:all .2s}
+.tb-back:hover{border-color:var(--ac3);color:var(--ac3)}
+.tb-brand{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:900;color:var(--ac1);text-shadow:var(--glow1);letter-spacing:2px}
+.tb-brand span{color:var(--ac2)}.tb-brand em{font-style:normal;color:var(--ac3);font-size:9px;letter-spacing:4px}
+.tb-dev-tag{font-size:9px;padding:2px 8px;border-radius:8px;background:var(--bg3);border:1px solid var(--br2);color:var(--ac5);font-family:'Share Tech Mono';letter-spacing:1px}
+.tb-mode-tag{font-size:9px;padding:2px 9px;border-radius:8px;background:var(--bg3);border:1px solid var(--br2);color:var(--ac2);font-family:'Share Tech Mono'}
+.tb-center{display:flex;align-items:center;gap:14px}
+.ind-grp{display:flex;flex-direction:column;align-items:center;gap:1px}
+.ind{width:13px;height:13px;border-radius:50%;transition:all .3s}
+.ind-p{background:#1a0a0a;border:2px solid #330000}
+.ind-p.on{background:var(--ac3);border-color:#ff6666;box-shadow:var(--glow3);animation:blink 1.5s ease infinite}
+.ind-r{background:#0a1a0a;border:2px solid #003300}
+.ind-r.on{background:var(--ac4);border-color:#66ff88;box-shadow:var(--glow4)}
+.ind-lbl{font-size:7px;color:var(--tx3);font-family:'Share Tech Mono'}
+.tb-clock{font-family:'Orbitron',sans-serif;font-size:15px;color:var(--ac1);text-shadow:var(--glow1)}
+.tb-pill{font-family:'Share Tech Mono';font-size:10px;padding:3px 8px;border-radius:3px;background:var(--bg3);border:1px solid var(--br1);color:var(--ac5)}
+.tb-right{display:flex;align-items:center;gap:7px}
+.tb-btn{padding:5px 13px;border:none;border-radius:4px;cursor:pointer;font-family:'Tajawal';font-size:11px;font-weight:700;transition:all .15s}
+.tb-pwr{background:linear-gradient(145deg,#aa1100,#660000);color:#fff;box-shadow:0 3px 0 #330000}
+.tb-pwr:active{transform:translateY(3px);box-shadow:none}
+.tb-pwr.on{background:linear-gradient(145deg,#005522,#003311);box-shadow:0 3px 0 #001a08,var(--glow4)}
+.tb-sec{background:var(--bg3);color:var(--tx3);border:1px solid var(--br1);font-size:12px;padding:5px 9px}
+.tb-sec:hover{border-color:var(--br3);color:var(--tx1)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* ═══════════ BODY LAYOUT ═══════════ */
+.app-body{display:flex;flex:1;overflow:hidden}
+
+/* ═══════════ LEFT SIDEBAR ═══════════ */
+.sb-left{width:250px;flex-shrink:0;background:var(--bg1);border-left:1px solid var(--br1);display:flex;flex-direction:column;transition:background var(--tr)}
+.sl-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--br1);flex-shrink:0}
+.sl-tab{padding:7px 3px;background:none;border:none;color:var(--tx3);font-size:10px;cursor:pointer;font-family:'Tajawal';transition:all .2s;border-bottom:2px solid transparent;margin-bottom:-2px}
+.sl-tab.active{color:var(--ac1);border-bottom-color:var(--ac1)}
+.sl-tab:hover:not(.active){color:var(--tx2)}
+.sl-panel{display:none;flex-direction:column;padding:9px;overflow-y:auto;flex:1;gap:5px}
+.sl-panel.active{display:flex}
+.sl-panel::-webkit-scrollbar{width:3px}
+.sl-panel::-webkit-scrollbar-thumb{background:var(--br2);border-radius:2px}
+.sec-title{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--tx3);border-bottom:1px solid var(--br1);padding-bottom:4px;margin-top:4px}
+
+/* Search */
+.search-wrap{position:relative;margin-bottom:6px}
+.search-inp{width:100%;padding:6px 10px 6px 30px;background:var(--bg3);border:1px solid var(--br1);border-radius:5px;color:var(--tx1);font-size:11px;outline:none;font-family:'Tajawal';transition:border-color .2s}
+.search-inp:focus{border-color:var(--ac1)}
+.search-icon{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--tx3)}
+
+/* Component palette */
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.comp-item{background:var(--bg3);border:1px solid var(--br1);border-radius:5px;padding:7px 5px;text-align:center;cursor:grab;transition:all .2s}
+.comp-item:hover{border-color:var(--ac1);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,255,204,.1)}
+.comp-item.hidden{display:none}
+.ci-icon{font-size:17px;margin-bottom:3px}
+.ci-name{font-size:10px;color:var(--tx2);line-height:1.3}
+.ci-sub{font-size:8px;color:var(--tx3);font-family:'Share Tech Mono'}
+
+/* Wire list */
+.wire-list{display:flex;flex-direction:column;gap:4px}
+.wi{display:flex;align-items:center;gap:7px;padding:6px 9px;border:2px solid transparent;border-radius:4px;cursor:pointer;background:var(--bg3);color:var(--tx2);font-size:11px;font-family:'Tajawal';transition:all .15s}
+.wi.active{border-color:rgba(255,255,255,.4);filter:brightness(1.25)}
+.wi:hover{background:var(--bg4)}
+.wi-dot{width:26px;height:4px;border-radius:2px;flex-shrink:0}
+.sl-btn{width:100%;padding:7px;border:none;border-radius:4px;background:var(--bg3);color:var(--tx2);border:1px solid var(--br1);cursor:pointer;font-family:'Tajawal';font-size:11px;transition:all .2s;margin-bottom:4px}
+.sl-btn:hover{background:var(--bg4);color:var(--tx1)}
+.sl-btn.danger{color:var(--ac3);border-color:#330000}
+.sl-btn.go{background:linear-gradient(145deg,#0a2a18,#051408);color:#00ff88;border-color:#006633}
+.sl-btn.go:hover{box-shadow:var(--glow4)}
+
+/* Settings groups */
+.sg{background:var(--bg3);border:1px solid var(--br1);border-radius:6px;padding:9px;margin-bottom:5px}
+.sg-title{font-size:9px;font-weight:700;color:var(--ac1);margin-bottom:7px;letter-spacing:1px;text-transform:uppercase}
+.sg-row{display:flex;flex-direction:column;gap:2px;margin-bottom:7px}
+.sg-lbl{font-size:10px;color:var(--tx2);display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.sg-val{color:var(--ac5);font-family:'Share Tech Mono';font-size:10px}
+.sg-ctrl{display:flex;gap:5px;align-items:center}
+.sg-sl{-webkit-appearance:none;flex:1;height:4px;background:var(--bg0);border-radius:2px;outline:none;border:1px solid var(--br1)}
+.sg-sl::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:radial-gradient(#88aaff,#1144cc);border:2px solid var(--ac1);cursor:pointer}
+.sg-inp{width:52px;padding:2px 4px;background:var(--bg0);border:1px solid var(--br2);border-radius:3px;color:var(--ac5);font-family:'Share Tech Mono';font-size:10px;text-align:center;outline:none}
+.sg-inp:focus{border-color:var(--ac1)}
+
+/* Results */
+.res-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.mini-btn{font-size:9px;padding:2px 7px;background:var(--bg3);border:1px solid var(--br1);border-radius:3px;color:var(--tx3);cursor:pointer}
+.res-tbl{background:var(--bg3);border-radius:5px;overflow:hidden}
+.rt-row{display:flex;justify-content:space-between;padding:5px 9px;border-bottom:1px solid var(--br1);font-size:10px}
+.rt-row:last-child{border:none}
+.rt-k{color:var(--tx2)}.rt-v{font-family:'Share Tech Mono';color:var(--ac5);font-size:9px}
+
+/* ═══════════ BOARD AREA ═══════════ */
+.board-area{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.bt-toolbar{background:var(--bg1);border-bottom:1px solid var(--br1);padding:5px 10px;display:flex;align-items:center;gap:5px;flex-shrink:0}
+.bt-btn{padding:3px 10px;background:var(--bg3);border:1px solid var(--br1);border-radius:3px;color:var(--tx3);font-size:10px;cursor:pointer;font-family:'Tajawal';transition:all .2s}
+.bt-btn:hover{color:var(--tx1);background:var(--bg4)}
+.bt-btn.active{color:var(--ac1);border-color:var(--ac1);background:rgba(0,255,204,.06)}
+.bt-sep{width:1px;height:18px;background:var(--br1);margin:0 2px}
+.bt-hint{font-size:9px;color:var(--tx3);font-family:'Share Tech Mono';margin-right:auto}
+.board-wrap{flex:1;overflow:auto;position:relative}
+.board-wrap::-webkit-scrollbar{width:5px;height:5px}
+.board-wrap::-webkit-scrollbar-thumb{background:var(--br2);border-radius:3px}
+#board{width:1120px;min-height:720px;background-image:radial-gradient(var(--board-dot) 1px,transparent 1px);background-size:26px 26px;background-color:var(--board-bg);border:1px solid var(--br1);margin:14px auto;border-radius:6px;position:relative;box-shadow:0 0 40px rgba(0,0,0,.5);transition:background var(--tr)}
+#wsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+#bc{position:absolute;inset:0;z-index:10}
+
+/* ═══════════ RIGHT SIDEBAR ═══════════ */
+.sb-right{width:245px;flex-shrink:0;background:var(--bg1);border-right:1px solid var(--br1);display:flex;flex-direction:column;overflow-y:auto;transition:background var(--tr)}
+.sb-right::-webkit-scrollbar{width:3px}
+.sb-right::-webkit-scrollbar-thumb{background:var(--br2);border-radius:3px}
+.sr-hdr{padding:9px 11px;font-size:10px;font-weight:700;color:var(--ac1);border-bottom:1px solid var(--br1);background:rgba(0,0,0,.05);letter-spacing:1px;flex-shrink:0}
+.sr-widget{padding:9px;border-bottom:1px solid var(--br1)}
+.sr-wt{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--tx3);margin-bottom:5px}
+#mini-osc{width:100%;border-radius:3px;border:1px solid var(--br1);background:#000;display:block}
+#mini-phasor{width:100%;border-radius:3px;border:1px solid var(--br1);background:var(--bg0);display:block;transition:background var(--tr)}
+.osc-btns{display:flex;gap:3px;margin-top:4px}
+.osc-btn{flex:1;padding:2px;background:var(--bg3);border:1px solid var(--br1);border-radius:2px;color:var(--tx3);font-size:8px;cursor:pointer;font-family:'Share Tech Mono';transition:all .15s}
+.osc-btn.active{background:#001500;border-color:var(--ac4);color:var(--ac4)}
+.lv-row{display:flex;justify-content:space-between;font-size:10px;padding:3px 5px;background:var(--bg3);border-radius:3px;margin-bottom:2px}
+.lv-k{color:var(--tx2)}.lv-v{font-family:'Share Tech Mono';color:var(--ac5);font-size:9px}
+
+/* ═══════════ STATUS BAR ═══════════ */
+.statusbar{background:var(--bg1);border-top:1px solid var(--br1);display:flex;height:22px;flex-shrink:0}
+.sb-i{padding:0 10px;font-size:9px;font-family:'Share Tech Mono';color:var(--tx3);border-right:1px solid var(--br1);height:100%;display:flex;align-items:center;white-space:nowrap}
+.sb-i.right{margin-right:auto;border-right:none;border-left:1px solid var(--br1)}
+
+/* ═══════════ DEVICE CARDS ═══════════ */
+.dev-card{position:absolute;background:var(--bg2);border:1px solid var(--br1);border-radius:6px;padding:9px;box-shadow:var(--sh1);cursor:default;min-width:115px;transition:border-color .2s,box-shadow .2s;user-select:none}
+.dev-card:hover{border-color:var(--br3)}
+.dev-card.sel{border-color:var(--ac1);box-shadow:0 0 14px rgba(0,255,204,.2)}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.dt{font-size:8px;font-weight:700;color:var(--ac1);letter-spacing:1px;font-family:'Orbitron';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:85px}
+.ds-btn{width:17px;height:17px;border-radius:3px;background:var(--bg4);border:1px solid var(--br1);color:var(--tx3);font-size:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.ds-btn:hover{border-color:var(--ac1);color:var(--ac1)}
+
+/* Segment display */
+.seg{background:#060000;border:2px solid #1a0000;border-right-color:#2a0000;border-bottom-color:#2a0000;padding:4px 7px;border-radius:2px;text-align:center;box-shadow:inset 0 0 10px rgba(0,0,0,.9);margin-bottom:5px}
+.seg-v{font-family:'Share Tech Mono';font-size:22px;font-weight:bold;color:var(--seg-r);text-shadow:0 0 8px rgba(255,34,0,.9);letter-spacing:2px}
+.seg-u{font-family:'Share Tech Mono';font-size:8px;color:#440000}
+.seg.blue .seg-v{color:var(--seg-b);text-shadow:0 0 8px rgba(0,136,255,.9)}
+.seg.blue .seg-u{color:#002244}
+.seg.green .seg-v{color:var(--seg-g);text-shadow:0 0 8px rgba(0,255,102,.9)}
+.seg.green .seg-u{color:#001a00}
+.seg.yellow .seg-v{color:var(--seg-y);text-shadow:0 0 8px rgba(255,221,0,.9)}
+.seg.yellow .seg-u{color:#2a1a00}
+
+/* Analog meter face */
+.aface{width:95px;height:58px;background:linear-gradient(180deg,#eeebe5,#dedad3);border:3px solid var(--br2);border-radius:3px 3px 0 0;position:relative;overflow:hidden;margin:0 auto;box-shadow:inset 0 3px 8px rgba(0,0,0,.2)}
+body.light .aface{background:linear-gradient(180deg,#f5f2ec,#e8e4dc)}
+.aface::before{content:'';position:absolute;bottom:-57px;left:50%;transform:translateX(-50%);width:106px;height:106px;border:1px solid #bbb;border-radius:50%}
+.andl{width:2px;height:41px;background:#cc0000;position:absolute;bottom:0;left:50%;transform-origin:bottom center;transform:translateX(-50%) rotate(-55deg);transition:transform .6s cubic-bezier(.25,.46,.45,.94);border-radius:1px 1px 0 0}
+.apiv{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:7px;height:7px;background:#777;border-radius:50%;border:1px solid #555}
+.ascl{position:absolute;bottom:3px;width:100%;text-align:center;font-size:6px;color:#555;font-family:'Share Tech Mono'}
+.ard{text-align:center;font-family:'Share Tech Mono';font-size:8px;color:var(--tx3);margin-top:2px}
+
+/* Terminals */
+.trm{width:15px;height:15px;border-radius:50%;cursor:crosshair;position:relative;z-index:50;border:2px solid rgba(255,255,255,.08);box-shadow:1px 1px 4px rgba(0,0,0,.7),inset -1px -1px 3px rgba(0,0,0,.4);transition:transform .12s,box-shadow .12s;flex-shrink:0}
+.trm:hover{transform:scale(1.4);box-shadow:0 0 9px rgba(255,255,255,.3)}
+.trm.sel{transform:scale(1.55);box-shadow:0 0 16px rgba(255,255,255,.9)!important}
+.tr{background:radial-gradient(circle at 35% 35%,#ff7777,#aa0000)}
+.tk{background:radial-gradient(circle at 35% 35%,#666,#111)}
+.ty{background:radial-gradient(circle at 35% 35%,#ffee66,#aa8800)}
+.tb2{background:radial-gradient(circle at 35% 35%,#66aaff,#003388)}
+.tg{background:radial-gradient(circle at 35% 35%,#66ff99,#006622)}
+.to{background:radial-gradient(circle at 35% 35%,#ffaa66,#cc4400)}
+.tp{background:radial-gradient(circle at 35% 35%,#dd77ff,#880099)}
+.trm-row{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:5px}
+.trm-col{display:flex;flex-direction:column;align-items:center;gap:1px}
+.trm-lbl{font-family:'Share Tech Mono';font-size:6px;color:var(--tx3)}
+
+/* Machine circle */
+.mc{width:60px;height:60px;border-radius:50%;border:4px solid var(--br2);background:radial-gradient(circle at 30% 30%,var(--bg4),var(--bg0));display:flex;align-items:center;justify-content:center;font-family:'Orbitron';font-size:17px;font-weight:900;box-shadow:var(--sh1);position:relative;overflow:hidden;margin:0 auto 5px;transition:all .4s}
+.mc.run-m{border-color:var(--ac2);box-shadow:0 0 16px rgba(51,153,255,.35)}
+.mc.run-g{border-color:var(--ac4);box-shadow:0 0 16px rgba(0,204,85,.35)}
+.mc-l{color:var(--br2);transition:all .4s;z-index:2}
+.run-m .mc-l{color:var(--ac2);text-shadow:var(--glow2)}
+.run-g .mc-l{color:var(--ac4);text-shadow:var(--glow4)}
+
+/* Speed bar */
+.spd-track{height:5px;background:var(--bg0);border-radius:3px;overflow:hidden;border:1px solid var(--br1);margin:3px 0}
+.spd-fill{height:100%;background:linear-gradient(90deg,#0a3388,var(--ac2));border-radius:3px;transition:width .4s}
+
+/* Rheostat */
+.rtrk{width:78px;height:13px;background:var(--bg0);border:1px solid var(--br1);border-radius:2px;position:relative;overflow:hidden;margin:0 auto}
+.rcoil{position:absolute;inset:1px;background:repeating-linear-gradient(90deg,transparent,transparent 4px,rgba(40,100,40,.3) 4px,rgba(40,100,40,.3) 5px)}
+.rwpr{position:absolute;top:0;bottom:0;width:3px;background:var(--ac5);box-shadow:0 0 4px rgba(255,204,0,.6);transition:left .15s}
+.rval{text-align:center;font-family:'Share Tech Mono';font-size:8px;color:var(--ac5);margin-top:2px}
+
+/* Load switch */
+.lsw{width:38px;height:22px;background:var(--bg0);border:1px solid var(--br1);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:'Share Tech Mono';font-size:8px;color:var(--tx3);cursor:pointer;transition:all .2s}
+.lsw:hover{border-color:var(--br3)}
+.lsw.on{background:rgba(0,100,40,.3);border-color:var(--ac4);color:var(--ac4);box-shadow:0 0 5px rgba(0,204,85,.2)}
+
+/* ═══════════ POPUPS ═══════════ */
+.pop-ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(4px)}
+.pop-box{background:var(--bg1);border:1px solid var(--br2);border-radius:8px;min-width:300px;max-width:480px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.8)}
+.pop-hdr{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:1px solid var(--br1)}
+.pop-hdr span{font-size:13px;font-weight:700;color:var(--ac1)}
+.pop-cls{background:none;border:none;color:var(--tx3);font-size:15px;cursor:pointer;transition:.15s}
+.pop-cls:hover{color:var(--ac3)}
+.pop-body{padding:14px;max-height:60vh;overflow-y:auto}
+.pop-foot{padding:9px 14px;border-top:1px solid var(--br1);display:flex;gap:7px;justify-content:flex-end}
+.pop-btn{padding:5px 14px;border:1px solid var(--br2);border-radius:4px;background:var(--bg3);color:var(--tx2);cursor:pointer;font-family:'Tajawal';font-size:12px}
+.pop-btn.ok{background:linear-gradient(145deg,#0a2a18,#051408);color:#00ff88;border-color:#006633}
+.pf{margin-bottom:10px}
+.pf label{font-size:10px;color:var(--tx2);display:block;margin-bottom:4px}
+.pf input,.pf select{width:100%;padding:5px 9px;background:var(--bg0);border:1px solid var(--br2);border-radius:4px;color:var(--tx1);font-family:'Share Tech Mono';font-size:11px;outline:none}
+.pf input:focus,.pf select:focus{border-color:var(--ac1)}
+.pf .pf-row{display:flex;gap:6px;align-items:center}
+.pf .pf-row input[type=range]{flex:1;height:4px;-webkit-appearance:none;background:var(--bg0);border:1px solid var(--br1);border-radius:2px;outline:none}
+.pf .pf-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:radial-gradient(#88aaff,#1144cc);border:2px solid var(--ac1);cursor:pointer}
+.pf .pf-row input[type=number]{width:65px;padding:3px 5px;flex-shrink:0}
+
+/* ═══════════ FULL OVERLAY ═══════════ */
+.fo{position:fixed;inset:0;background:rgba(3,5,10,.97);display:flex;flex-direction:column;z-index:2000}
+.fo-hdr{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--br1);flex-shrink:0}
+.fo-hdr>span{font-family:'Orbitron';font-size:13px;color:var(--ac1);letter-spacing:2px}
+.fo-tabs{display:flex;gap:5px;margin-right:auto}
+.fo-tab{padding:3px 10px;background:var(--bg3);border:1px solid var(--br1);border-radius:3px;color:var(--tx3);cursor:pointer;font-size:10px;font-family:'Tajawal'}
+.fo-tab.active{border-color:var(--ac5);color:var(--ac5);background:rgba(255,204,0,.07)}
+.fo-close{padding:4px 12px;background:var(--bg3);border:1px solid var(--br1);border-radius:3px;color:var(--tx3);cursor:pointer;font-size:11px;font-family:'Tajawal'}
+.fo-close:hover{border-color:var(--ac3);color:var(--ac3)}
+.fo-body{flex:1;display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;padding:14px;overflow:auto}
+
+/* ═══════════ REPORT ═══════════ */
+.rpt{max-width:740px;margin:0 auto;font-family:'Tajawal'}
+.rpt-title{font-family:'Orbitron';font-size:19px;color:var(--ac1);text-align:center;margin-bottom:3px}
+.rpt-sub{text-align:center;color:var(--tx3);font-size:11px;margin-bottom:18px}
+.rpt-sec{margin-bottom:18px}
+.rpt-sec h3{font-size:13px;font-weight:700;color:var(--tx1);border-bottom:1px solid var(--br1);padding-bottom:5px;margin-bottom:8px}
+.rpt-tbl{width:100%;border-collapse:collapse;font-size:11px}
+.rpt-tbl th{background:var(--bg3);color:var(--tx2);padding:5px 9px;text-align:right;border:1px solid var(--br1)}
+.rpt-tbl td{padding:4px 9px;border:1px solid var(--br1);color:var(--tx1)}
+.rpt-tbl tr:nth-child(even) td{background:var(--bg3)}
+.rpt-concl{background:var(--bg3);border-right:3px solid var(--ac1);padding:9px 12px;border-radius:4px;font-size:11px;line-height:1.8;color:var(--tx2)}
+
+/* ═══════════ NOTIFICATIONS ═══════════ */
+#ntf{position:fixed;top:58px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:5px;align-items:center;pointer-events:none}
+.ntf{padding:7px 16px;border-radius:5px;font-family:'Share Tech Mono';font-size:11px;min-width:180px;text-align:center;background:var(--bg1);animation:ntfIn .3s ease;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+@keyframes ntfIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.ntf.s{border:1px solid var(--ac4);color:var(--ac4)}
+.ntf.e{border:1px solid var(--ac3);color:var(--ac3)}
+.ntf.i{border:1px solid var(--ac2);color:var(--ac2)}
+.ntf.w{border:1px solid var(--ac5);color:var(--ac5)}
+
+/* ═══════════ ANIMATIONS ═══════════ */
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes spinR{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+.spin{animation:spin .45s linear infinite}
+.spinR{animation:spinR .7s linear infinite}
+
+@media print{#boot,#modescreen,.topbar,.statusbar,.sb-left,.sb-right,.bt-toolbar{display:none!important}#rpt-modal{position:static;display:flex!important}.fo-hdr button{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body id="body">
+
+<!-- ════════ BOOT ════════ -->
+<div id="boot">
+  <div class="bt-wrap">
+    <div class="bt-logo">E<span>LAB</span><em>PRO</em></div>
+    <div class="bt-dev">طُوِّر بواسطة: أبي ياسر</div>
+    <div class="bt-sub">Comprehensive Electrical Machines Laboratory Simulator</div>
+    <div class="bt-bar-o"><div class="bt-bar-f" id="bfill"></div></div>
+    <div class="bt-msg" id="bmsg">تهيئة النظام...</div>
+  </div>
+</div>
+
+<!-- ════════ MODE SELECT ════════ -->
+<div id="modescreen" style="display:none">
+  <div class="ms-bg"></div>
+  <div class="ms-wrap">
+    <div class="ms-logo">E<span>LAB</span><em>PRO</em></div>
+    <div class="ms-dev">طُوِّر بواسطة: أبي ياسر | Developed by: Abi Yasir</div>
+    <div class="ms-h">اختر نمط المختبر</div>
+    <div class="ms-sub">Select Laboratory Mode</div>
+    <div class="ms-grid">
+      <div class="ms-card" onclick="selectMode('dc')">
+        <div class="ms-icon">⚡</div>
+        <div class="ms-ct">مختبر DC</div>
+        <div class="ms-cs">DC Machines Lab</div>
+        <div class="ms-cd">محركات ومولدات تيار مستمر<br>Motor &amp; Generator DC</div>
+        <div class="ms-cf"><span>محرك DC</span><span>مولد DC</span><span>مصادر</span></div>
+        <div class="ms-arr">→</div>
+      </div>
+      <div class="ms-card" onclick="selectMode('ac1')">
+        <div class="ms-icon">〜</div>
+        <div class="ms-ct">AC أحادي الطور</div>
+        <div class="ms-cs">Single-Phase AC</div>
+        <div class="ms-cd">دوائر تيار متردد أحادي الطور<br>1Φ R-L-C Circuits</div>
+        <div class="ms-cf"><span>R/L/C</span><span>مكثفات</span><span>ملفات</span></div>
+        <div class="ms-arr">→</div>
+      </div>
+      <div class="ms-card" onclick="selectMode('ac3')">
+        <div class="ms-icon">⌬</div>
+        <div class="ms-ct">AC ثلاثي الأطوار</div>
+        <div class="ms-cs">Three-Phase AC</div>
+        <div class="ms-cd">دوائر 3 أطوار — Y / Δ<br>3Φ Power Analysis</div>
+        <div class="ms-cf"><span>Y / Δ</span><span>قدرة 3Φ</span><span>جهد خطي</span></div>
+        <div class="ms-arr">→</div>
+      </div>
+      <div class="ms-card" onclick="selectMode('ind')">
+        <div class="ms-icon">⊛</div>
+        <div class="ms-ct">محرك حثي</div>
+        <div class="ms-cs">Induction Motor Lab</div>
+        <div class="ms-cd">محركات حثية أحادية وثلاثية<br>1Φ &amp; 3Φ Induction</div>
+        <div class="ms-cf"><span>انزلاق</span><span>عزم</span><span>خصائص</span></div>
+        <div class="ms-arr">→</div>
+      </div>
+      <div class="ms-card feat" onclick="selectMode('sync')">
+        <div class="ms-badge">متقدم</div>
+        <div class="ms-icon">◎</div>
+        <div class="ms-ct">مولد/محرك تزامني</div>
+        <div class="ms-cs">Synchronous Machine</div>
+        <div class="ms-cd">مولدات ومحركات تزامنية 3Φ<br>OCC / SCC / Phasor</div>
+        <div class="ms-cf"><span>OCC/SCC</span><span>VR</span><span>متجهات</span></div>
+        <div class="ms-arr">→</div>
+      </div>
+    </div>
+    <div class="ms-foot">
+      <button class="ms-theme-btn" onclick="toggleTheme()"><span id="th-icon">🌙</span> تغيير المظهر</button>
+      <span class="ms-ver">ELab Pro v3.0 | أبي ياسر</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ MAIN APP ════════ -->
+<div id="app">
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="tb-left">
+      <button class="tb-back" onclick="goMode()" title="العودة">⬅</button>
+      <div class="tb-brand">E<span>LAB</span><em>PRO</em></div>
+      <div class="tb-dev-tag">أبي ياسر</div>
+      <div class="tb-mode-tag" id="tb-mode">—</div>
+    </div>
+    <div class="tb-center">
+      <div class="ind-grp"><div class="ind ind-p" id="ind-p"></div><div class="ind-lbl">PWR</div></div>
+      <div class="ind-grp"><div class="ind ind-r" id="ind-r"></div><div class="ind-lbl">RUN</div></div>
+      <div class="tb-clock" id="clk">00:00:00</div>
+      <div class="tb-pill" id="tb-freq">f: 50.0 Hz</div>
+      <div class="tb-pill" id="tb-temp">T: 25°C</div>
+    </div>
+    <div class="tb-right">
+      <button class="tb-btn tb-pwr" id="pwrbtn" onclick="togglePower()">⏻ تشغيل</button>
+      <button class="tb-btn tb-sec" onclick="startExp()">▶ تجربة</button>
+      <button class="tb-btn tb-sec" onclick="stopExp()">■</button>
+      <button class="tb-btn tb-sec" onclick="resetAll()">↺</button>
+      <button class="tb-btn tb-sec" onclick="toggleTheme()" id="th-app">🌙</button>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sb-left">
+      <div class="sl-tabs">
+        <button class="sl-tab active" onclick="slTab('comp')">قطع</button>
+        <button class="sl-tab" onclick="slTab('wire')">أسلاك</button>
+        <button class="sl-tab" onclick="slTab('set')">ضبط</button>
+        <button class="sl-tab" onclick="slTab('res')">نتائج</button>
+      </div>
+
+      <!-- COMPONENTS -->
+      <div class="sl-panel active" id="pan-comp">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input class="search-inp" id="search-inp" placeholder="ابحث عن قطعة..." oninput="searchComps(this.value)">
+        </div>
+        <div class="sec-title">المصادر</div>
+        <div class="comp-grid" id="cg-src"></div>
+        <div class="sec-title">أجهزة القياس</div>
+        <div class="comp-grid" id="cg-mtr"></div>
+        <div class="sec-title">الآلات والأحمال</div>
+        <div class="comp-grid" id="cg-mach"></div>
+      </div>
+
+      <!-- WIRES -->
+      <div class="sl-panel" id="pan-wire">
+        <div class="sec-title">نوع السلك</div>
+        <div class="wire-list" id="wire-list">
+          <button class="wi active" data-c="#ff3333" data-n="موجب أحمر" onclick="pickWire(this)"><span class="wi-dot" style="background:#ff3333;box-shadow:0 0 5px #ff333366"></span>موجب (أحمر)</button>
+          <button class="wi" data-c="#444" data-n="سالب أسود" onclick="pickWire(this)"><span class="wi-dot" style="background:#555"></span>سالب (أسود)</button>
+          <button class="wi" data-c="#00cc55" data-n="أرضي أخضر" onclick="pickWire(this)"><span class="wi-dot" style="background:#00cc55;box-shadow:0 0 5px #00cc5566"></span>أرضي (أخضر)</button>
+          <button class="wi" data-c="#3399ff" data-n="L1 أزرق" onclick="pickWire(this)"><span class="wi-dot" style="background:#3399ff;box-shadow:0 0 5px #3399ff66"></span>طور L1 (أزرق)</button>
+          <button class="wi" data-c="#ffcc00" data-n="L2 أصفر" onclick="pickWire(this)"><span class="wi-dot" style="background:#ffcc00;box-shadow:0 0 5px #ffcc0066"></span>طور L2 (أصفر)</button>
+          <button class="wi" data-c="#ff6600" data-n="L3 برتقالي" onclick="pickWire(this)"><span class="wi-dot" style="background:#ff6600;box-shadow:0 0 5px #ff660066"></span>طور L3 (برتقالي)</button>
+          <button class="wi" data-c="#cc44ff" data-n="محايد بنفسجي" onclick="pickWire(this)"><span class="wi-dot" style="background:#cc44ff;box-shadow:0 0 5px #cc44ff66"></span>محايد N (بنفسجي)</button>
+        </div>
+        <div class="sec-title" style="margin-top:10px">إجراءات</div>
+        <button class="sl-btn danger" onclick="clearWires()">🗑 مسح الأسلاك</button>
+        <button class="sl-btn" onclick="undoWire()">↩ تراجع</button>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="sl-panel" id="pan-set">
+        <div id="set-content"></div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="sl-panel" id="pan-res">
+        <div class="res-hdr"><span style="font-size:10px;font-weight:700;color:var(--ac1)">📊 النتائج الحية</span><button class="mini-btn" onclick="clearLog()">مسح</button></div>
+        <div class="res-tbl" id="res-tbl"></div>
+        <div class="sec-title" style="margin-top:8px">تقارير وتصدير</div>
+        <button class="sl-btn go" onclick="genReport()">📋 تقرير التجربة</button>
+        <button class="sl-btn" onclick="expCSV()">📊 تصدير CSV</button>
+        <button class="sl-btn" onclick="expJSON()">💾 تصدير JSON</button>
+        <div id="log-prev" style="margin-top:6px;font-family:'Share Tech Mono';font-size:8px;color:var(--tx3);max-height:80px;overflow-y:auto;background:var(--bg3);border-radius:4px;padding:5px"></div>
+      </div>
+    </aside>
+
+    <!-- BOARD -->
+    <main class="board-area">
+      <div class="bt-toolbar">
+        <button class="bt-btn active" id="vw-cir" onclick="setView('cir')">⊞ دائرة</button>
+        <button class="bt-btn" id="vw-pha" onclick="setView('pha')">⃝ متجهات</button>
+        <button class="bt-btn" id="vw-cht" onclick="setView('cht')">📈 منحنيات</button>
+        <button class="bt-btn" id="vw-osc" onclick="setView('osc')">〜 أوسيلوسكوب</button>
+        <div class="bt-sep"></div>
+        <button class="bt-btn" onclick="zmB(1.15)">🔍+</button>
+        <button class="bt-btn" onclick="zmB(1/1.15)">🔍−</button>
+        <button class="bt-btn" onclick="zmB(0)">⊡</button>
+        <div class="bt-sep"></div>
+        <span class="bt-hint" id="bt-hint">اختر قطعة ثم انقرها على البورد</span>
+      </div>
+      <div class="board-wrap" id="board-wrap">
+        <div id="board" style="transform-origin:top center">
+          <svg id="wsvg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="wg"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+          </svg>
+          <div id="bc"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="sb-right">
+      <div class="sr-hdr">📡 المراقبة الحية</div>
+      <div class="sr-widget">
+        <div class="sr-wt">أوسيلوسكوب</div>
+        <canvas id="mini-osc" width="223" height="108"></canvas>
+        <div class="osc-btns">
+          <button class="osc-btn active" onclick="setOCH(1)">CH1 V</button>
+          <button class="osc-btn" onclick="setOCH(2)">CH2 I</button>
+          <button class="osc-btn" onclick="setOCH(3)">V+I</button>
+        </div>
+      </div>
+      <div class="sr-widget">
+        <div class="sr-wt">مخطط المتجهات (حي)</div>
+        <canvas id="mini-phasor" width="223" height="178"></canvas>
+      </div>
+      <div class="sr-widget">
+        <div class="sr-wt">القراءات الفورية</div>
+        <div id="live-vals"></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="statusbar">
+    <div class="sb-i" id="sb-p">🔴 متوقف</div>
+    <div class="sb-i" id="sb-w">✏ موجب أحمر</div>
+    <div class="sb-i" id="sb-m">📋 —</div>
+    <div class="sb-i" id="sb-msg">مرحباً في ELab Pro</div>
+    <div class="sb-i right">ELab Pro v3.0 | أبي ياسر</div>
+  </footer>
+</div>
+
+<!-- Device settings popup -->
+<div class="pop-ov" id="dev-pop" style="display:none" onclick="closeDevPop(event)">
+  <div class="pop-box" onclick="event.stopPropagation()">
+    <div class="pop-hdr"><span id="pop-title">إعدادات</span><button class="pop-cls" onclick="closeDevPop()">✕</button></div>
+    <div class="pop-body" id="pop-body"></div>
+    <div class="pop-foot">
+      <button class="pop-btn ok" onclick="applyDev()">✓ تطبيق</button>
+      <button class="pop-btn" onclick="closeDevPop()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Full view overlay -->
+<div class="fo" id="fo" style="display:none">
+  <div class="fo-hdr">
+    <span id="fo-title">—</span>
+    <div class="fo-tabs" id="fo-tabs"></div>
+    <button class="fo-close" onclick="closeFO()">✕ إغلاق</button>
+  </div>
+  <div class="fo-body" id="fo-body"></div>
+</div>
+
+<!-- Report modal -->
+<div class="fo" id="rpt-modal" style="display:none">
+  <div class="fo-hdr">
+    <span>📋 تقرير التجربة — Experiment Report</span>
+    <div style="display:flex;gap:6px">
+      <button class="fo-close" onclick="window.print()" style="background:#0a2a18;border-color:#006633;color:#00ff88">🖨 طباعة</button>
+      <button class="fo-close" onclick="document.getElementById('rpt-modal').style.display='none'">✕</button>
+    </div>
+  </div>
+  <div class="fo-body" id="rpt-body" style="display:block;overflow-y:auto;padding:20px"></div>
+</div>
+
+<!-- Notifications -->
+<div id="ntf"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   ENGINE  —  Physics Simulation
+═══════════════════════════════════════════════════════ */
+const E = (() => {
+  const S = {
+    powered:false, running:false, mode:null, time:0, aId:null,
+    dcV1:220, dcV2:110, acV1:220, acV2:220,
+    acF1:50, acF2:60,
+    speed:1500, If:2.0, pfA:0, slip:0.05,
+    rh1:50, rh2:50,
+    loadR:100, loadL:50, loadC:100,
+    loads:{r1:false,r2:false,r3:false,l1:false,l2:false,c1:false,c2:false},
+    computed:{}, log:[], maxLog:2000,
+  };
+
+  const cbs=[];
+  function on(cb){cbs.push(cb)}
+  function emit(d){cbs.forEach(c=>c(d))}
+
+  function Zload(){
+    let R=0,Xl=0,Xc=0;
+    const f=S.acF1||50, w=2*Math.PI*f;
+    if(S.loads.r1)R+=100; if(S.loads.r2)R+=200; if(S.loads.r3)R+=500;
+    if(S.loads.l1)Xl+=w*(S.loadL/1000); if(S.loads.l2)Xl+=w*(S.loadL*2/1000);
+    if(S.loads.c1)Xc+=1/(w*(S.loadC/1e6)); if(S.loads.c2)Xc+=1/(w*(S.loadC*2/1e6));
+    const Xn=Xl-Xc, Z=Math.sqrt(R*R+Xn*Xn)||1e9;
+    return {R,Xl,Xc,Xn,Z,pf:R/Z,phi:Math.atan2(Xn,R)};
+  }
+
+  function compute(){
+    const c={}, t=S.time;
+    const m=S.mode;
+    if(m==='dc') cDC(c);
+    else if(m==='ac1') cAC1(c);
+    else if(m==='ac3') cAC3(c);
+    else if(m==='ind') cInd(c);
+    else cSync(c);
+    c.time=t.toFixed(2);
+    c.temp=(25+(S.running?(S.speed/3000)*40:0)+(Math.random()-.5)*1.2).toFixed(1);
+    c.freq_hz=(S.acF1||50).toFixed(1);
+    S.computed=c;
+  }
+
+  function cDC(c){
+    const V=S.dcV1, Ra=2.5, Rf=S.rh1+50;
+    const If=V/Rf, K=0.8, w=S.speed*2*Math.PI/60;
+    const Ef=K*If*w, Ia=(V-Ef)/Ra;
+    const Vt=V-Ia*Ra, Pm=Ef*Math.abs(Ia);
+    const Pi=V*Math.abs(Ia), loss=Ia*Ia*Ra+30;
+    const eta=Pi>0?Math.min(Pm/Pi*100,98):0;
+    c.Vdc=V.toFixed(1);c.If=If.toFixed(3);c.Ia=Math.abs(Ia).toFixed(3);
+    c.Vt=Math.abs(Vt).toFixed(1);c.Ef=Math.abs(Ef).toFixed(1);
+    c.Pm=Pm.toFixed(1);c.Pi=Pi.toFixed(1);c.loss=loss.toFixed(1);c.eta=eta.toFixed(1);
+    c.n=S.speed.toFixed(0);c.torq=w>0?(Pm/w).toFixed(3):'0';
+    c.wV=t=>V*(1+.01*Math.sin(6*2*Math.PI*50*t));
+    c.wI=t=>Math.abs(Ia)*(1+.02*Math.sin(6*2*Math.PI*50*t));
+    c.phasor=null;
+  }
+
+  function cAC1(c){
+    const Vs=S.acV1, f=S.acF1, w=2*Math.PI*f, z=Zload();
+    const Ia=Vs/z.Z, P=Vs*Ia*z.pf, Q=Vs*Ia*Math.sin(Math.acos(z.pf)), S2=Vs*Ia;
+    c.Vs=Vs.toFixed(1);c.freq=f.toFixed(1);c.Vt=Vs.toFixed(1);c.Ia=Ia.toFixed(3);
+    c.Z=z.Z.toFixed(2);c.R=z.R.toFixed(1);c.Xl=z.Xl.toFixed(2);c.Xc=z.Xc.toFixed(2);
+    c.pf=z.pf.toFixed(3);c.pfA=(z.phi*180/Math.PI).toFixed(1);
+    c.P=P.toFixed(1);c.Q=Q.toFixed(1);c.S=S2.toFixed(1);
+    c.wV=t=>Vs*Math.SQRT2*Math.sin(w*t);
+    c.wI=t=>Ia*Math.SQRT2*Math.sin(w*t-z.phi);
+    c.phasor={Vt:Vs,Ia,Ef:0,phi:z.phi};
+  }
+
+  function cAC3(c){
+    const Vl=S.acV1, Vph=Vl/Math.sqrt(3), f=S.acF1, w=2*Math.PI*f, z=Zload();
+    const Ia=Vph/z.Z, P=3*Vph*Ia*z.pf, Q=3*Vph*Ia*Math.sin(Math.acos(z.pf)), S2=3*Vph*Ia;
+    c.Vl=Vl.toFixed(1);c.Vph=Vph.toFixed(1);c.freq=f.toFixed(1);c.Ia=Ia.toFixed(3);
+    c.Z=z.Z.toFixed(2);c.pf=z.pf.toFixed(3);c.pfA=(z.phi*180/Math.PI).toFixed(1);
+    c.P=P.toFixed(1);c.Q=Q.toFixed(1);c.S=S2.toFixed(1);
+    c.wV=t=>Vph*Math.SQRT2*Math.sin(w*t);
+    c.wI=t=>Ia*Math.SQRT2*Math.sin(w*t-z.phi);
+    c.wV2=t=>Vph*Math.SQRT2*Math.sin(w*t-2*Math.PI/3);
+    c.phasor={Vt:Vph,Ia,Ef:0,phi:z.phi,three:true};
+  }
+
+  function cInd(c){
+    const Vs=S.acV1, f=S.acF1, p=2, ns=60*f/p, s=S.slip, nr=ns*(1-s);
+    const R1=1.2,X1=2,R2=0.8,X2=2, R2s=R2/(s||.001);
+    const Zr=R2s+X2*X2/40, Zi=X1+X2;
+    const Zin=Math.sqrt((R1+Zr)**2+Zi**2);
+    const Ia=Vs/Zin, phi=Math.atan2(Zi,R1+Zr), pf=Math.cos(phi);
+    const Pair=3*Ia*Ia*R2s, ws=ns*2*Math.PI/60, wr=nr*2*Math.PI/60;
+    const Pm=Pair*(1-s), T=Pm/(wr||1);
+    const Tmx=3*Vs*Vs/(2*ws*(R1+Math.sqrt(R1*R1+(X1+X2)**2)));
+    const eta=Pair>0?Math.min(Pm/(3*Vs*Ia)*100,96):0;
+    c.Vs=Vs.toFixed(1);c.freq=f.toFixed(1);c.ns=ns.toFixed(0);c.nr=nr.toFixed(0);
+    c.slip=(s*100).toFixed(1);c.Ia=Ia.toFixed(3);c.pf=pf.toFixed(3);c.pfA=(phi*180/Math.PI).toFixed(1);
+    c.Pair=Pair.toFixed(1);c.Pm=Pm.toFixed(1);c.torq=T.toFixed(3);c.Tmx=Tmx.toFixed(3);c.eta=eta.toFixed(1);
+    c.P=(3*Vs*Ia*pf).toFixed(1);c.Q=(3*Vs*Ia*Math.sin(phi)).toFixed(1);c.S=(3*Vs*Ia).toFixed(1);
+    c.wV=t=>Vs*Math.SQRT2*Math.sin(2*Math.PI*f*t);
+    c.wI=t=>Ia*Math.SQRT2*Math.sin(2*Math.PI*f*t-phi);
+    c.phasor={Vt:Vs,Ia,Ef:0,phi};
+  }
+
+  function cSync(c){
+    const n=S.speed, If=S.If, V=S.dcV1, phi=S.pfA*Math.PI/180, Xs=2.5;
+    const z=Zload(); const R=z.R||S.loadR;
+    const Ef=Math.min((If*n)/10,450);
+    const Ia=R>0?Ef/Math.sqrt(R*R+Xs*Xs):0;
+    const Vt=Ia*R, P=Vt*Ia*Math.cos(phi), Q=Vt*Ia*Math.sin(phi), S2=Vt*Ia;
+    const dcI=V/(150+S.rh1);
+    const Pi=V*dcI, eta=Pi>0?Math.min(P/Pi*100,96):0;
+    const f=n/60, delta=Math.atan2(Ia*Xs*Math.sin(phi),Vt+Ia*Xs*Math.cos(phi));
+    c.n=n.toFixed(0);c.If=If.toFixed(2);c.Ef=Ef.toFixed(1);c.Vt=Vt.toFixed(1);
+    c.Ia=Ia.toFixed(3);c.pf=Math.cos(phi).toFixed(3);c.pfA=(phi*180/Math.PI).toFixed(1);
+    c.P=P.toFixed(1);c.Q=Q.toFixed(1);c.S=S2.toFixed(1);
+    c.freq=f.toFixed(2);c.delta=(delta*180/Math.PI).toFixed(1);
+    c.eta=eta.toFixed(1);c.Vdc=V.toFixed(1);c.dcI=dcI.toFixed(3);c.Xs=Xs.toFixed(2);
+    const om=2*Math.PI*f;
+    c.wV=t=>Vt*Math.SQRT2*Math.sin(om*t);
+    c.wI=t=>Ia*Math.SQRT2*Math.sin(om*t-phi);
+    c.phasor={Vt,Ia,Ef,phi,delta,Xs,three:n>0};
+  }
+
+  function logData(){
+    const c=S.computed;
+    const e={t:S.time.toFixed(2)};
+    Object.entries(c).forEach(([k,v])=>{if(typeof v==='string')e[k]=v;});
+    S.log.push(e);
+    if(S.log.length>S.maxLog)S.log.shift();
+  }
+
+  function loop(){
+    if(!S.running)return;
+    S.time+=.016; compute(); logData();
+    emit({type:'tick',computed:S.computed});
+    S.aId=requestAnimationFrame(loop);
+  }
+
+  function getOCC(){
+    const pts=[];
+    for(let If=0;If<=6;If+=.05){
+      const Ef=If<3?If*80:240+(If-3)*10;
+      pts.push({x:If,y:Math.max(0,Math.min(Ef,420))});
+    }
+    return pts;
+  }
+  function getSCC(){
+    const pts=[];
+    for(let If=0;If<=6;If+=.05)pts.push({x:If,y:Math.min(If*1.85,10)});
+    return pts;
+  }
+  function getVR(){
+    return [[0,'#00cc55'],[Math.PI/6,'#ffcc00'],[-Math.PI/6,'#ff3333']].map(([phi,col])=>{
+      const pts=[];
+      for(let Ia=0;Ia<=10;Ia+=.1){
+        const Ef=220,Xs=2.5, ins=Ef*Ef-(Ia*Xs*Math.cos(phi))**2;
+        if(ins<0)continue;
+        const Vt=Math.sqrt(ins)-Ia*Xs*Math.sin(phi);
+        if(Vt>=0)pts.push({x:Ia,y:Vt});
+      }
+      return {pts,col,lbl:['PF=1','PF=0.87 lag','PF=0.87 lead'][[[0,Math.PI/6,-Math.PI/6].indexOf(phi)]]};
+    });
+  }
+  function getTS(){
+    const f=S.acF1||50, p=2, ns=60*f/p, ws=ns*2*Math.PI/60, Vs=S.acV1||220;
+    const pts=[];
+    for(let s=.001;s<=1;s+=.005){
+      const R2s=0.8/s, Zt=Math.sqrt((1.2+R2s)**2+(2+2)**2);
+      const Ia=Vs/Zt, Pair=3*Ia*Ia*R2s, T=Pair/ws;
+      pts.push({x:ns*(1-s),y:T});
+    }
+    return pts;
+  }
+  function getEff(){
+    const pts=[];
+    for(let P=10;P<=1000;P+=10)pts.push({x:P,y:Math.min(P/(P+50+P*.03)*100,97)});
+    return pts;
+  }
+
+  return {
+    S, on,
+    start(){S.running=true;loop()},
+    stop(){S.running=false;if(S.aId)cancelAnimationFrame(S.aId)},
+    set(k,v){S[k]=v;compute()},
+    get(){return S.computed},
+    clearLog(){S.log=[]},
+    getLog(){return S.log},
+    getOCC,getSCC,getVR,getTS,getEff,
+  };
+})();
+
+/* ═══════════════════════════════════════════════════════
+   DEVICE DEFINITIONS
+═══════════════════════════════════════════════════════ */
+const DEVS = {
+  'dc-src':{cat:'src',name:'مصدر DC متغير',icon:'⚡',sub:'0–300V',color:'#3399ff',w:155,
+    defs:{V:220,lbl:'DC PSU'},
+    fields:[{k:'V',l:'الجهد (V)',t:'range',mn:0,mx:300,st:1},{k:'lbl',l:'الاسم',t:'text'}],
+    terms:[{id:'p',c:'tr',l:'+'},{id:'n',c:'tk',l:'−'},{id:'g',c:'tg',l:'GND'}],
+    html(id,cfg){const V=cfg.V??220,lbl=cfg.lbl??'DC PSU';
+      return`<div class="dh"><div class="dt">${lbl}</div><button class="ds-btn" onclick="openDS('${id}')">⚙</button></div>
+      <div class="seg green"><span class="seg-v" id="${id}-v">${V.toFixed(1)}</span><span class="seg-u"> V</span></div>
+      <div style="text-align:center;margin-bottom:4px"><input type="range" min="0" max="300" value="${V}" class="sg-sl" style="width:110px" oninput="dSet('${id}','V',+this.value)"></div>
+      <div style="display:flex;justify-content:center;gap:6px">
+        <button onclick="startExp()" style="padding:2px 9px;background:#001a00;border:1px solid #006633;border-radius:3px;color:#00cc55;font-size:9px;cursor:pointer">ON</button>
+        <button onclick="stopExp()" style="padding:2px 9px;background:#1a0000;border:1px solid #660000;border-radius:3px;color:#ff4444;font-size:9px;cursor:pointer">OFF</button>
+      </div>`;},
+    tick(el,c){const id=el.dataset.id,cfg=BS.cfg(id);const v=document.getElementById(id+'-v');if(v)v.textContent=(cfg.V??220).toFixed(1);}
+  },
+  'ac-src':{cat:'src',name:'مصدر AC متغير',icon:'〜',sub:'متغير التردد',color:'#ff6600',w:158,
+    defs:{V:220,F:50,ph:1,lbl:'AC PSU'},
+    fields:[{k:'V',l:'الجهد RMS (V)',t:'range',mn:0,mx:440,st:1},{k:'F',l:'التردد (Hz)',t:'range',mn:10,mx:500,st:.5},{k:'ph',l:'عدد الأطوار',t:'sel',opts:[1,3]},{k:'lbl',l:'الاسم',t:'text'}],
+    terms:[{id:'l1',c:'tb2',l:'L1'},{id:'l2',c:'ty',l:'L2'},{id:'l3',c:'to',l:'L3'},{id:'n',c:'tk',l:'N'}],
+    html(id,cfg){const V=cfg.V??220,F=cfg.F??50,ph=cfg.ph??1,lbl=cfg.lbl??'AC PSU';
+      return`<div class="dh"><div class="dt">${lbl}</div><button class="ds-btn" onclick="openDS('${id}')">⚙</button></div>
+      <div class="seg"><span class="seg-v" id="${id}-v">${V.toFixed(0)}</span><span class="seg-u"> V</span></div>
+      <div style="font-family:'Share Tech Mono';font-size:9px;color:var(--ac2);text-align:center;margin-bottom:3px">f=<span id="${id}-f">${F}</span>Hz | ${ph}Φ</div>
+      <div style="padding:0 5px">
+        <div style="font-size:8px;color:var(--tx3);margin-bottom:1px">V (RMS)</div>
+        <input type="range" min="0" max="440" value="${V}" class="sg-sl" style="width:100%" oninput="dSet('${id}','V',+this.value)">
+        <div style="font-size:8px;color:var(--tx3);margin:3px 0 1px">f (Hz)</div>
+        <input type="range" min="10" max="500" value="${F}" step="0.5" class="sg-sl" style="width:100%" oninput="dSet('${id}','F',+this.value)">
+      </div>`;},
+    tick(el,c){const id=el.dataset.id,cfg=BS.cfg(id);
+      const v=document.getElementById(id+'-v'),f=document.getElementById(id+'-f');
+      if(v)v.textContent=(cfg.V??220).toFixed(0);if(f)f.textContent=(cfg.F??50).toFixed(1);}
+  },
+  'dc-fix':{cat:'src',name:'مصدر DC ثابت',icon:'⬛',sub:'Fixed DC',color:'#00cc55',w:130,
+    defs:{V:12,lbl:'DC Fixed'},
+    fields:[{k:'V',l:'الجهد (V)',t:'num',mn:0,mx:1000},{k:'lbl',l:'الاسم',t:'text'}],
+    terms:[{id:'p',c:'tr',l:'+'},{id:'n',c:'tk',l:'−'}],
+    html(id,cfg){const V=cfg.V??12,lbl=cfg.lbl??'DC Fixed';
+      return`<div class="dh"><div class="dt" style="font-size:7px">${lbl}</div><button class="ds-btn" onclick="openDS('${id}')">⚙</button></div>
+      <div style="text-align:center;font-family:'Share Tech Mono';font-size:26px;color:var(--ac4);text-shadow:var(--glow4);letter-spacing:2px">${V}<span style="font-size:10px;color:#005522"> V</span></div>
+      <div style="text-align:center;font-size:8px;color:var(--tx3)">Fixed DC Output</div>`;},
+    tick(){}
+  },
+  'ac-fix':{cat:'src',name:'مصدر AC ثابت',icon:'⊞',sub:'Fixed AC',color:'#ffcc00',w:130,
+    defs:{V:220,F:50,lbl:'AC Fixed'},
+    fields:[{k:'V',l:'الجهد (V)',t:'num',mn:0,mx:2000},{k:'F',l:'التردد (Hz)',t:'num',mn:0,mx:1000},{k:'lbl',l:'الاسم',t:'text'}],
+    terms:[{id:'l',c:'tr',l:'L'},{id:'n',c:'tk',l:'N'}],
+    html(id,cfg){const V=cfg.V??220,F=cfg.F??50,lbl=cfg.lbl??'AC Fixed';
+      return`<div class="dh"><div class="dt" style="font-size:7px">${lbl}</div><button class="ds-btn" onclick="openDS('${id}')">⚙</button></div>
+      <div style="text-align:center;font-family:'Share Tech Mono';font-size:22px;color:var(--ac5);letter-spacing:2px">${V}<span style="font-size:9px;color:#442200"> V</span></div>
+      <div style="text-align:center;font-size:9px;color:var(--tx3)">${F} Hz | Fixed</div>`;},
+    tick(){}
+  },
+  'vm-dc':{cat:'mtr',name:'فولتميتر DC',icon:'V',sub:'DC',color:'#ff3333',w:118,
+    defs:{rng:300,lbl:'V-DC'},
+    fields:[{k:'rng',l:'المدى (V)',t:'sel',opts:[10,30,100,300,600]},{k:'lbl',l:'الاسم',t:'text'}],
+    terms:[{id:'p',c:'tr',l:'+'},{id:'n',c:'tk',l:'−'}],
+    html(id,cfg){const lbl=cfg.lbl??'V-DC';return`
+      <div class="dh"><div class="dt" style="font-size:7px">${lbl}</div><button class="ds-btn" onclick="openDS('${id}')">⚙</button></div>
+      <div class="seg" style="padding:3px 6px"><span class="seg-v" id="${id}-sv" style="font-size:18px">000</span><span class="seg-u"> V</span></div>
+      <div class="aface"><div class="andl" id="${id}-ndl"></div><div class="apiv"></div><div class="ascl">0—${cfg.rng??300}V</div></div>
+      <div class="ard" id="${id}-rd">0.0 V</div>`;},
+    tick(el,c){const id=el.dataset.id,cfg=BS.cfg(id);const val=parseFloat(c.Vt||c.Vdc||0);const rng=cfg.rng??300;
+      const sv=document.getElementById(id+'-sv'),nd=document.getElementById(id+'-ndl'),rd=document.getElementById(id+'-rd');
+      if(sv)sv.textContent=val.toFixed(0).padStart(3,'0');if(rd)rd.textContent=val.toFixed(2)+' V';
+      if(nd){const r=Math.min(val/rng,1);nd.style.transform=`translateX(-50%) rotate(${-55+r*110}deg)`;}}
+  },
+  'vm-ac':{cat:'mtr',name:'فولتميتر AC',icon:'V~',sub:'AC',color:'#ff4444',w:118,
+    defs:{rng:300,lbl:'V-AC'},
+    fields:[{k:'rng',l:'المدى (V)',t:'sel',opts:[30,100,300,600]},{k:'lbl',l:'الاسم',t:'text'}],
+    terms:[{id:'l',c:'tr',l:'L'},{id:'n',c:'tk',l:'N'}],
+    html(id,cfg){const lbl=cfg.lbl??'V-AC';return`
+      <div class="dh"><div class="dt" style="font-size:7px">${lbl}</div><button class="ds-btn" onclick="openDS('${id}')">⚙</button></div>
+      <div class="seg" style="padding:3px 6px"><span class="seg-v" id="${id}-sv" style="font-size:18px">000</span><span class="seg-u"> V</span></div>
+      <div class="aface"><div class="andl" id="${id}-ndl"></div><div class="apiv"></div><div class="ascl">0—${cfg.rng??300}V</div></div>
+      <div class="ard" id="${id}-rd">0.0 V</div>`;},
+    tick(el,c){const id=el.dataset.id,cfg=BS.cfg(id);const val=parseFloat(c.Vt||c.Vs||c.Vl||0);const rng=cfg.rng??300;
+      const sv=document.getElementById(id+'-sv'),nd=document.getElementById(id+'-ndl'),rd=document.getElementById(id+'-rd');
+      if(sv)sv.textContent=val.toFixed(0).padStart(3,'0');if(rd)rd.textContent=val.toFixed(2)+' V';
+      if(nd){const r=Math.min(val/rng,1);nd.style.transform=`translateX(-50%) rotate(${-55+r*110}deg)`;}}
+  },
+  'am-dc':{cat:'mtr',name:'أميتر DC',icon:'A',sub:'DC',color:'#3399ff',w:118,
+    defs:{rng:10,lbl:'A-DC'},
+    fields:[{k:'rng',l:'المدى (A)',t:'sel',opts:[1,5,10,20,50]},{k:'lbl',l:'الاسم',t:'text'}],
+    terms:[{id:'p',c:'tr',l:'+'},{id:'n',c:'tk',l:'−'}],
+    html(id,cfg){const lbl=cfg.lbl??'A-DC';return`
+      <div class="dh"><div class="dt" style="font-size:7px">${lbl}</div><button class="ds-btn" onclick="openDS('${id}')">⚙</button></div>
+      <div class="seg blue" style="padding:3px 6px"><span class="seg-v" id="${id}-sv" style="font-size:18px">0.00</span><span class="seg-u"> A</span></div>
+      <div class="aface"><div class="andl" id="${id}-ndl"></div><div class="apiv"></div><div class="ascl">0—${cfg.rng??10}A</div></div>
+      <div class="ard" id="${id}-rd">0.000 A</div>`;},
+    tick(el,c){const id=el.dataset.id,cfg=BS.cfg(id);const val=parseFloat(c.Ia||c.dcI||0);const rng=cfg.rng??10;
+      const sv=document.getElementById(id+'-sv'),nd=document.getElementById(id+'-ndl'),rd=document.getElementById(id+'-rd');
+      if(sv)sv.textContent=val.toFixed(2);if(rd)rd.textContent=val.toFixed(3)+' A';
+      if(nd){const r=Math.min(val/rng,1);nd.style.transform=`translateX(-50%) rotate(${-55+r*110}deg)`;}}
+  },
+  'am-ac':{cat:'mtr',name:'أميتر AC',icon:'A~',sub:'AC',color:'#4499ff',w:118,
+    defs:{rng:10,lbl:'A-AC'},
+    fields:[{k:'rng',l:'المدى (A)',t:'sel',opts:[1,5,10,20,50]},{k:'lbl',l:'الاسم',t:'text'}],
+    terms:[{id:'l',c:'tr',l:'L'},{id:'n',c:'tk',l:'N'}],
+    html(id,cfg){const lbl=cfg.lbl??'A-AC';return`
+      <div class="dh"><div class="dt" style="font-size:7px">${lbl}</div><button class="ds-btn" onclick="openDS('${id}')">⚙</button></div>
+      <div class="seg blue" style="padding:3px 6px"><span class="seg-v" id="${id}-sv" style="font-size:18px">0.00</span><span class="seg-u"> A</span></div>
+      <div class="aface"><div class="andl" id="${id}-ndl"></div><div class="apiv"></div><div class="ascl">0—${cfg.rng??10}A</div></div>
+      <div class="ard" id="${id}-rd">0.000 A</div>`;},
+    tick(el,c){const id=el.dataset.id,cfg=BS.cfg(id);const val=parseFloat(c.Ia||0);const rng=cfg.rng??10;
+      const sv=document.getElementById(id+'-sv'),nd=document.getElementById(id+'-ndl'),rd=document.getElementById(id+'-rd');
+      if(sv)sv.textContent=val.toFixed(2);if(rd)rd.textContent=val.toFixed(3)+' A';
+      if(nd){const r=Math.min(val/rng,1);nd.style.transform=`translateX(-50%) rotate(${-55+r*110}deg)`;}}
+  },
+  'watt':{cat:'mtr',name:'واطميتر',icon:'W',sub:'P/Q/S',color:'#ffcc00',w:140,
+    defs:{rng:1000,lbl:'WATTMETER'},
+    fields:[{k:'rng',l:'المدى (W)',t:'sel',opts:[100,500,1000,5000]},{k:'lbl',l:'الاسم',t:'text'}],
+    terms:[{id:'vp',c:'tr',l:'V+'},{id:'ip',c:'tr',l:'I+'},{id:'cm',c:'tk',l:'COM'}],
+    html(id,cfg){const lbl=cfg.lbl??'WATTMETER';return`
+      <div class="dh"><div class="dt" style="font-size:7px">${lbl}</div><button class="ds-btn" onclick="openDS('${id}')">⚙</button></div>
+      <div class="seg yellow" style="padding:3px 6px"><span class="seg-v" id="${id}-sv" style="font-size:18px">0000</span><span class="seg-u"> W</span></div>
+      <div class="aface"><div class="andl" id="${id}-ndl"></div><div class="apiv"></div><div class="ascl">0—${cfg.rng??1000}W</div></div>
+      <div style="display:flex;justify-content:space-around;font-family:'Share Tech Mono';font-size:8px;color:var(--tx3);margin-top:2px">
+        <span>Q:<b id="${id}-q" style="color:var(--ac2)">0</b></span>
+        <span>S:<b id="${id}-s" style="color:var(--ac1)">0</b></span>
+        <span>PF:<b id="${id}-pf" style="color:var(--ac5)">1.00</b></span>
+      </div>`;},
+    tick(el,c){const id=el.dataset.id,cfg=BS.cfg(id);const P=parseFloat(c.P||0);const rng=cfg.rng??1000;
+      const sv=document.getElementById(id+'-sv'),nd=document.getElementById(id+'-ndl');
+      const q=document.getElementById(id+'-q'),s=document.getElementById(id+'-s'),pf=document.getElementById(id+'-pf');
+      if(sv)sv.textContent=Math.round(P).toString().padStart(4,'0');
+      if(q)q.textContent=Math.round(parseFloat(c.Q||0));
+      if(s)s.textContent=Math.round(parseFloat(c.S||0));
+      if(pf)pf.textContent=parseFloat(c.pf||1).toFixed(2);
+      if(nd){const r=Math.min(P/rng,1);nd.style.transform=`translateX(-50%) rotate(${-55+r*110}deg)`;}}
+  },
+  'rheo':{cat:'mach',name:'مقاومة متغيرة',icon:'⊞',sub:'0–500Ω',color:'#ffcc00',w:140,
+    defs:{val:50,mx:500,lbl:'RHEOSTAT'},
+    fields:[{k:'val',l:'القيمة (Ω)',t:'range',mn:0,mx:500,st:1},{k:'mx',l:'الحد الأقصى (Ω)',t:'sel',opts:[100,250,500,1000,2000]},{k:'lbl',l:'الاسم',t:'text'}],
+    terms:[{id:'a',c:'tr',l:'A'},{id:'b',c:'ty',l:'B'},{id:'c',c:'tk',l:'C'}],
+    html(id,cfg){const v=cfg.val??50,mx=cfg.mx??500,lbl=cfg.lbl??'RHEOSTAT';return`
+      <div class="dh"><div class="dt" style="font-size:7px">${lbl}</div><button class="ds-btn" onclick="openDS('${id}')">⚙</button></div>
+      <div class="rtrk"><div class="rcoil"></div><div class="rwpr" id="${id}-wp" style="left:${v/mx*100}%"></div></div>
+      <div class="rval" id="${id}-rv">${v} Ω</div>
+      <input type="range" min="0" max="${mx}" value="${v}" class="sg-sl" style="width:100%;margin:3px 0" oninput="dSet('${id}','val',+this.value)">`;},
+    tick(el,c){const id=el.dataset.id,cfg=BS.cfg(id);const v=cfg.val??50,mx=cfg.mx??500;
+      const wp=document.getElementById(id+'-wp'),rv=document.getElementById(id+'-rv');
+      if(wp)wp.style.left=(v/mx*100)+'%';if(rv)rv.textContent=v.toFixed(0)+' Ω';}
+  },
+  'load-panel':{cat:'mach',name:'لوحة حمل',icon:'⊓',sub:'R/L/C',color:'#cc44ff',w:170,
+    defs:{lbl:'LOAD PANEL'},
+    fields:[{k:'lbl',l:'الاسم',t:'text'}],
+    terms:[{id:'l1',c:'tb2',l:'L1'},{id:'l2',c:'ty',l:'L2'},{id:'l3',c:'to',l:'L3'},{id:'n',c:'tk',l:'N'}],
+    html(id,cfg){const lbl=cfg.lbl??'LOAD PANEL';return`
+      <div class="dh"><div class="dt" style="font-size:7px">${lbl}</div><button class="ds-btn" onclick="openDS('${id}')">⚙</button></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:5px">
+        <div><div style="font-size:7px;color:var(--tx3);margin-bottom:2px">R (Ω)</div>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <div class="lsw" id="lsw-r1" onclick="togLoad('r1')">100Ω</div>
+            <div class="lsw" id="lsw-r2" onclick="togLoad('r2')">200Ω</div>
+            <div class="lsw" id="lsw-r3" onclick="togLoad('r3')">500Ω</div>
+          </div>
+        </div>
+        <div><div style="font-size:7px;color:var(--tx3);margin-bottom:2px">L (mH)</div>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <div class="lsw" id="lsw-l1" onclick="togLoad('l1')">50mH</div>
+            <div class="lsw" id="lsw-l2" onclick="togLoad('l2')">100mH</div>
+          </div>
+        </div>
+        <div><div style="font-size:7px;color:var(--tx3);margin-bottom:2px">C (μF)</div>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <div class="lsw" id="lsw-c1" onclick="togLoad('c1')">50μF</div>
+            <div class="lsw" id="lsw-c2" onclick="togLoad('c2')">100μF</div>
+          </div>
+        </div>
+      </div>
+      <div style="font-family:'Share Tech Mono';font-size:8px;color:var(--tx3);text-align:center">Z=<span id="${id}-z">∞</span>Ω | PF=<span id="${id}-pf">—</span></div>`;},
+    tick(el,c){const id=el.dataset.id;
+      const z=document.getElementById(id+'-z'),p=document.getElementById(id+'-pf');
+      if(z)z.textContent=c.Z||'∞';if(p)p.textContent=c.pf||'—';
+      ['r1','r2','r3','l1','l2','c1','c2'].forEach(k=>{
+        const sw=document.getElementById('lsw-'+k);if(sw)sw.classList.toggle('on',!!E.S.loads[k]);
+      });}
+  },
+  'dc-motor':{cat:'mach',name:'محرك DC',icon:'M',sub:'220V/1kW',color:'#3399ff',w:158,
+    defs:{lbl:'DC MOTOR',kW:1},
+    fields:[{k:'lbl',l:'الاسم',t:'text'},{k:'kW',l:'القدرة (kW)',t:'num',mn:.1,mx:1000}],
+    terms:[{id:'a1',c:'tr',l:'A1'},{id:'a2',c:'tk',l:'A2'},{id:'f1',c:'ty',l:'F1'},{id:'f2',c:'ty',l:'F2'}],
+    html(id,cfg){const lbl=cfg.lbl??'DC MOTOR';return`
+      <div class="dh"><div class="dt" style="font-size:7px">${lbl}</div><button class="ds-btn" onclick="openDS('${id}')">⚙</button></div>
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px">
+        <div class="mc" id="${id}-mc"><span class="mc-l" id="${id}-ml">M</span></div>
+        <div style="flex:1">
+          <div class="spd-track"><div class="spd-fill" id="${id}-sp" style="width:0%"></div></div>
+          <div style="font-family:'Share Tech Mono';font-size:8px;color:var(--ac2)" id="${id}-rpm">0 RPM</div>
+          <div style="font-family:'Share Tech Mono';font-size:7px;color:var(--tx3)" id="${id}-tq">τ=0 N·m</div>
+        </div>
+      </div>
+      <div style="font-size:7px;color:var(--tx3);text-align:center">220V / ${cfg.kW??1}kW</div>`;},
+    tick(el,c){const id=el.dataset.id;const run=E.S.running;
+      const mc=document.getElementById(id+'-mc'),ml=document.getElementById(id+'-ml');
+      const sp=document.getElementById(id+'-sp'),rpm=document.getElementById(id+'-rpm'),tq=document.getElementById(id+'-tq');
+      if(mc)mc.classList.toggle('run-m',run);
+      if(ml)ml.className='mc-l'+(run?' spin':'');
+      if(sp)sp.style.width=Math.min((parseFloat(c.n||0)/3000)*100,100)+'%';
+      if(rpm)rpm.textContent=(c.n||0)+' RPM';
+      if(tq)tq.textContent='τ='+(c.torq||0)+' N·m';}
+  },
+  'sync-gen':{cat:'mach',name:'مولد تزامني',icon:'G',sub:'3Φ/220V',color:'#00cc55',w:165,
+    defs:{lbl:'SYNC GEN',poles:4},
+    fields:[{k:'lbl',l:'الاسم',t:'text'},{k:'poles',l:'عدد الأقطاب',t:'sel',opts:[2,4,6,8]}],
+    terms:[{id:'u',c:'tb2',l:'U'},{id:'v',c:'ty',l:'V'},{id:'w',c:'to',l:'W'},{id:'n',c:'tk',l:'N'},{id:'f1',c:'tr',l:'F+'},{id:'f2',c:'tk',l:'F−'}],
+    html(id,cfg){const lbl=cfg.lbl??'SYNC GEN';return`
+      <div class="dh"><div class="dt" style="font-size:7px">${lbl}</div><button class="ds-btn" onclick="openDS('${id}')">⚙</button></div>
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px">
+        <div class="mc" id="${id}-mc"><span class="mc-l" id="${id}-ml">G</span></div>
+        <div>
+          <div class="seg green" style="padding:2px 5px;margin-bottom:2px"><span class="seg-v" id="${id}-ef" style="font-size:14px">000</span><span class="seg-u"> V</span></div>
+          <div style="font-family:'Share Tech Mono';font-size:8px;color:var(--ac4)" id="${id}-fr">0.0 Hz</div>
+          <div style="font-family:'Share Tech Mono';font-size:7px;color:var(--tx3)" id="${id}-dl">δ=0°</div>
+        </div>
+      </div>
+      <div style="font-size:7px;color:var(--tx3);text-align:center">3Φ 220V 50Hz/${cfg.poles??4}P</div>`;},
+    tick(el,c){const id=el.dataset.id;const run=E.S.running;
+      const mc=document.getElementById(id+'-mc'),ml=document.getElementById(id+'-ml');
+      const ef=document.getElementById(id+'-ef'),fr=document.getElementById(id+'-fr'),dl=document.getElementById(id+'-dl');
+      if(mc)mc.classList.toggle('run-g',run);
+      if(ml)ml.className='mc-l'+(run?' spinR':'');
+      if(ef)ef.textContent=Math.round(parseFloat(c.Ef||0)).toString().padStart(3,'0');
+      if(fr)fr.textContent=parseFloat(c.freq||0).toFixed(1)+' Hz';
+      if(dl)dl.textContent='δ='+(c.delta||0)+'°';}
+  },
+  'ind-motor':{cat:'mach',name:'محرك حثي',icon:'IM',sub:'3Φ',color:'#ff6600',w:162,
+    defs:{lbl:'IND MOTOR',poles:4},
+    fields:[{k:'lbl',l:'الاسم',t:'text'},{k:'poles',l:'عدد الأقطاب',t:'sel',opts:[2,4,6,8]}],
+    terms:[{id:'u',c:'tb2',l:'U'},{id:'v',c:'ty',l:'V'},{id:'w',c:'to',l:'W'}],
+    html(id,cfg){const lbl=cfg.lbl??'IND MOTOR';return`
+      <div class="dh"><div class="dt" style="font-size:7px">${lbl}</div><button class="ds-btn" onclick="openDS('${id}')">⚙</button></div>
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:3px">
+        <div class="mc" style="border-color:var(--ac6)" id="${id}-mc"><span class="mc-l" id="${id}-ml" style="font-size:12px">IM</span></div>
+        <div>
+          <div style="font-family:'Share Tech Mono';font-size:8px;color:var(--ac6)" id="${id}-rpm">0 RPM</div>
+          <div style="font-family:'Share Tech Mono';font-size:8px;color:var(--ac5)" id="${id}-sl">s=0%</div>
+          <div style="font-family:'Share Tech Mono';font-size:7px;color:var(--tx3)" id="${id}-tq">τ=0 N·m</div>
+        </div>
+      </div>
+      <div class="spd-track"><div class="spd-fill" id="${id}-sp" style="width:0%;background:linear-gradient(90deg,#884400,var(--ac6))"></div></div>
+      <div style="font-size:7px;color:var(--tx3);text-align:center">${cfg.poles??4} Poles / 3Φ</div>`;},
+    tick(el,c){const id=el.dataset.id;const run=E.S.running;
+      const mc=document.getElementById(id+'-mc'),ml=document.getElementById(id+'-ml');
+      const rpm=document.getElementById(id+'-rpm'),sl=document.getElementById(id+'-sl'),tq=document.getElementById(id+'-tq'),sp=document.getElementById(id+'-sp');
+      if(mc)mc.classList.toggle('run-m',run);
+      if(ml)ml.className='mc-l'+(run?' spin':'');
+      if(rpm)rpm.textContent=(c.nr||0)+' RPM';
+      if(sl)sl.textContent='s='+(c.slip||0)+'%';
+      if(tq)tq.textContent='τ='+(c.torq||0)+' N·m';
+      if(sp)sp.style.width=Math.min((parseFloat(c.nr||0)/3000)*100,100)+'%';}
+  },
+};
+
+/* ═══════════════════════════════════════════════════════
+   BOARD STATE
+═══════════════════════════════════════════════════════ */
+const BS = (() => {
+  const devs=new Map(), cfgs=new Map(); let cnt=0;
+  function add(type,x,y,ex={}){
+    const def=DEVS[type];if(!def)return null;
+    const id=type+'-'+(++cnt);
+    const c={...def.defs,...ex}; cfgs.set(id,c);
+    const w=document.createElement('div');
+    w.className='dev-card'; w.dataset.id=id; w.dataset.type=type;
+    w.style.cssText=`left:${x}px;top:${y}px;width:${def.w}px;border-top:3px solid ${def.color}`;
+    const lblEl=document.createElement('div');
+    lblEl.style.cssText='font-family:Orbitron,monospace;font-size:7px;font-weight:700;color:var(--tx3);letter-spacing:2px;text-align:center;margin-bottom:4px;text-transform:uppercase';
+    lblEl.textContent=def.name; w.appendChild(lblEl);
+    const ct=document.createElement('div'); ct.innerHTML=def.html(id,c); w.appendChild(ct);
+    const tr=document.createElement('div'); tr.className='trm-row';
+    def.terms.forEach(t=>{
+      const col=document.createElement('div');col.className='trm-col';
+      const d=document.createElement('div');d.className='trm '+t.c;
+      d.dataset.tid=id+':'+t.id;d.dataset.devId=id;d.title=t.l;
+      col.appendChild(d);
+      const lbl=document.createElement('div');lbl.className='trm-lbl';lbl.textContent=t.l;
+      col.appendChild(lbl);tr.appendChild(col);
+    });
+    w.appendChild(tr); makeDrag(w);
+    document.getElementById('bc').appendChild(w);
+    devs.set(id,{type,el:w});
+    return id;
+  }
+  function cfg(id){return cfgs.get(id)||{}}
+  function setCfg(id,k,v){const c=cfgs.get(id)||{};c[k]=v;cfgs.set(id,c);
+    const d=devs.get(id);if(!d)return;
+    const def=DEVS[d.type];
+    const els=d.el.querySelectorAll('div');
+    if(els[1])els[1].innerHTML=def.html(id,c);}
+  function tick(computed){devs.forEach((d,id)=>{const def=DEVS[d.type];if(def&&def.tick)def.tick(d.el,computed);})}
+  function clear(){devs.forEach(d=>{if(d.el.parentNode)d.el.parentNode.removeChild(d.el)});devs.clear();cfgs.clear();}
+  function all(){return devs}
+  return{add,cfg,setCfg,tick,clear,all};
+})();
+
+function makeDrag(el){
+  let ox,oy,sx,sy,dr=false;
+  el.addEventListener('mousedown',e=>{
+    if(e.target.classList.contains('trm')||e.target.tagName==='INPUT'||e.target.tagName==='BUTTON'||e.target.classList.contains('lsw'))return;
+    dr=true;ox=parseInt(el.style.left)||0;oy=parseInt(el.style.top)||0;sx=e.clientX;sy=e.clientY;el.style.zIndex=40;e.preventDefault();
+  });
+  document.addEventListener('mousemove',e=>{if(!dr)return;el.style.left=(ox+e.clientX-sx)+'px';el.style.top=(oy+e.clientY-sy)+'px';});
+  document.addEventListener('mouseup',()=>{dr=false;el.style.zIndex='';});
+}
+
+function dSet(id,k,v){BS.setCfg(id,k,v);if(k==='V')E.set('dcV1',v);if(k==='F')E.set('acF1',v);}
+function togLoad(k){E.S.loads[k]=!E.S.loads[k];const sw=document.getElementById('lsw-'+k);if(sw)sw.classList.toggle('on',E.S.loads[k]);}
+
+/* ═══════════════════════════════════════════════════════
+   WIRING SYSTEM
+═══════════════════════════════════════════════════════ */
+let wColor='#ff3333', wName='موجب أحمر', drawing=false, startTrm=null, curPath=null, wires=[];
+
+function initWires(){
+  const board=document.getElementById('board');
+  document.addEventListener('click',e=>{
+    if(e.target.classList.contains('trm'))handleTrm(e.target);
+  });
+  board.addEventListener('mousemove',e=>{
+    if(!drawing||!curPath)return;
+    const r=board.getBoundingClientRect();
+    pathD(curPath,parseFloat(curPath.dataset.x1),parseFloat(curPath.dataset.y1),e.clientX-r.left,e.clientY-r.top);
+  });
+  board.addEventListener('click',e=>{if(drawing&&(e.target===board||e.target.id==='bc'))cancelWire();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')cancelWire();});
+}
+
+function handleTrm(t){
+  const board=document.getElementById('board');
+  const svg=document.getElementById('wsvg');
+  const br=board.getBoundingClientRect();
+  const tr=t.getBoundingClientRect();
+  const x=tr.left-br.left+tr.width/2, y=tr.top-br.top+tr.height/2;
+  if(!drawing){
+    drawing=true;startTrm=t;t.classList.add('sel');document.body.style.cursor='crosshair';
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('stroke',wColor);p.setAttribute('stroke-width','4');
+    p.setAttribute('stroke-linecap','round');p.setAttribute('fill','none');
+    p.style.filter='url(#wg)';p.dataset.x1=x;p.dataset.y1=y;
+    pathD(p,x,y,x,y);svg.appendChild(p);curPath=p;
+    setS('msg','انقر على نقطة التوصيل الثانية (Esc للإلغاء)');
+  } else {
+    if(t===startTrm){cancelWire();return;}
+    pathD(curPath,parseFloat(curPath.dataset.x1),parseFloat(curPath.dataset.y1),x,y);
+    addDelHandle(curPath,parseFloat(curPath.dataset.x1),parseFloat(curPath.dataset.y1),x,y);
+    wires.push({path:curPath,from:startTrm,to:t,col:wColor});
+    startTrm.classList.remove('sel');drawing=false;startTrm=null;curPath=null;
+    document.body.style.cursor='';setS('msg',`تم التوصيل (${wires.length} سلك)`);
+  }
+}
+
+function pathD(p,x1,y1,x2,y2){
+  const dx=x2-x1,dy=y2-y1;
+  const cx1=x1+dx*.5,cy1=y1+Math.abs(dy)*.3+Math.abs(dx)*.15;
+  p.setAttribute('d',`M${x1} ${y1} C${cx1} ${cy1},${x2-dx*.05} ${y2+Math.abs(dy)*.05},${x2} ${y2}`);
+}
+
+function addDelHandle(path,x1,y1,x2,y2){
+  const svg=document.getElementById('wsvg');
+  const mx=(x1+x2)/2,my=(y1+y2)/2+12;
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.style.cursor='pointer';
+  g.addEventListener('click',()=>{
+    if(path.parentNode)svg.removeChild(path);if(g.parentNode)svg.removeChild(g);
+    wires=wires.filter(w=>w.path!==path);setS('msg',`${wires.length} سلك`);
+  });
+  const c2=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c2.setAttribute('cx',mx);c2.setAttribute('cy',my);c2.setAttribute('r',6);
+  c2.setAttribute('fill','#111');c2.setAttribute('stroke',path.getAttribute('stroke'));c2.setAttribute('stroke-width','1.5');
+  const txt=document.createElementNS('http://www.w3.org/2000/svg','text');
+  txt.setAttribute('x',mx);txt.setAttribute('y',my+3.5);txt.setAttribute('text-anchor','middle');
+  txt.setAttribute('fill','#fff');txt.setAttribute('font-size','7');txt.textContent='✕';
+  g.appendChild(c2);g.appendChild(txt);svg.appendChild(g);
+}
+
+function cancelWire(){
+  if(curPath&&curPath.parentNode)document.getElementById('wsvg').removeChild(curPath);
+  curPath=null;if(startTrm)startTrm.classList.remove('sel');
+  startTrm=null;drawing=false;document.body.style.cursor='';
+  setS('msg','تم الإلغاء');
+}
+
+function clearWires(){
+  const svg=document.getElementById('wsvg');
+  Array.from(svg.children).forEach(c=>{if(c.tagName!=='defs')svg.removeChild(c);});
+  wires=[];drawing=false;curPath=null;if(startTrm){startTrm.classList.remove('sel');startTrm=null;}
+  document.body.style.cursor='';setS('msg','تم مسح الأسلاك');ntf('تم مسح الأسلاك','w');
+}
+
+function undoWire(){
+  if(!wires.length)return;
+  const svg=document.getElementById('wsvg'),last=wires.pop();
+  if(last.path.parentNode)svg.removeChild(last.path);
+  const ch=Array.from(svg.children).filter(c=>c.tagName!=='defs');
+  if(ch.length)svg.removeChild(ch[ch.length-1]);
+  setS('msg',`${wires.length} سلك`);
+}
+
+function pickWire(btn){
+  wColor=btn.dataset.c;wName=btn.dataset.n;
+  document.querySelectorAll('.wi').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');setS('w','✏ '+wName);
+}
+
+/* ═══════════════════════════════════════════════════════
+   MODE CONFIGURATIONS
+═══════════════════════════════════════════════════════ */
+const MODES = {
+  dc:{name:'مختبر DC',badge:'DC MACHINES',color:'#3399ff',
+    devs:[
+      {t:'dc-src',x:20,y:20,c:{lbl:'DC PSU #1',V:220}},
+      {t:'dc-src',x:20,y:210,c:{lbl:'DC PSU #2',V:110}},
+      {t:'dc-fix',x:200,y:20,c:{lbl:'DC Fixed #1',V:24}},
+      {t:'dc-fix',x:200,y:155,c:{lbl:'DC Fixed #2',V:12}},
+      {t:'vm-dc',x:355,y:20,c:{lbl:'V-DC #1',rng:300}},
+      {t:'vm-dc',x:355,y:195,c:{lbl:'V-DC #2',rng:300}},
+      {t:'am-dc',x:490,y:20,c:{lbl:'A-DC #1',rng:10}},
+      {t:'am-dc',x:490,y:195,c:{lbl:'A-DC #2',rng:10}},
+      {t:'watt',x:620,y:20,c:{lbl:'WATT #1',rng:1000}},
+      {t:'rheo',x:620,y:215,c:{lbl:'Rheo #1',val:50}},
+      {t:'dc-motor',x:790,y:80,c:{lbl:'DC MOTOR'}},
+    ],
+    settingsHTML(){return sg('⚡ مصدر DC #1',
+      srow('dcV1','الجهد V1 (V)',0,300,E.S.dcV1,'V','E.set("dcV1",+this.value)')+
+      srow('dcV2','الجهد V2 (V)',0,300,E.S.dcV2,'V','E.set("dcV2",+this.value)')+
+      srow('speed','السرعة (RPM)',0,3000,E.S.speed,'RPM','E.set("speed",+this.value)')+
+      srow('rh1','مقاومة التحريض (Ω)',0,500,E.S.rh1,'Ω','E.set("rh1",+this.value)'));},
+    rkeys:['Vdc','dcI','Ef','Ia','Vt','Pm','Pi','loss','eta','torq','n'],
+    rlbls:{Vdc:'V مصدر',dcI:'I مصدر',Ef:'Ef القوة',Ia:'Ia تيار',Vt:'Vt جهد',Pm:'Pm ميكانيكية',Pi:'Pi مدخل',loss:'خسائر',eta:'η %',torq:'عزم N·m',n:'سرعة RPM'},
+  },
+  ac1:{name:'AC أحادي الطور',badge:'AC 1Φ',color:'#ff6600',
+    devs:[
+      {t:'ac-src',x:20,y:20,c:{lbl:'AC PSU #1',V:220,F:50,ph:1}},
+      {t:'ac-src',x:20,y:225,c:{lbl:'AC PSU #2',V:110,F:60,ph:1}},
+      {t:'ac-fix',x:205,y:20,c:{lbl:'AC Fixed #1',V:220,F:50}},
+      {t:'ac-fix',x:205,y:165,c:{lbl:'AC Fixed #2',V:240,F:50}},
+      {t:'vm-ac',x:360,y:20,c:{lbl:'V-AC #1',rng:300}},
+      {t:'vm-ac',x:360,y:195,c:{lbl:'V-AC #2',rng:300}},
+      {t:'am-ac',x:495,y:20,c:{lbl:'A-AC #1',rng:10}},
+      {t:'am-ac',x:495,y:195,c:{lbl:'A-AC #2',rng:10}},
+      {t:'watt',x:625,y:20,c:{lbl:'WATT #1',rng:1000}},
+      {t:'rheo',x:625,y:215,c:{lbl:'Rheo',val:100}},
+      {t:'load-panel',x:790,y:20,c:{lbl:'LOAD PANEL'}},
+    ],
+    settingsHTML(){return sg('〜 مصدر AC #1',
+      srow('acV1','الجهد RMS (V)',0,440,E.S.acV1,'V','E.set("acV1",+this.value)')+
+      srow('acF1','التردد (Hz)',10,500,E.S.acF1,'Hz','E.set("acF1",+this.value)')+
+      srow('acV2','الجهد #2 (V)',0,440,E.S.acV2,'V','E.set("acV2",+this.value)')+
+      srow('acF2','التردد #2 (Hz)',10,500,E.S.acF2,'Hz','E.set("acF2",+this.value)')+
+      srow('loadR','مقاومة R (Ω)',1,2000,E.S.loadR,'Ω','E.set("loadR",+this.value)')+
+      srow('loadL','حث L (mH)',1,1000,E.S.loadL,'mH','E.set("loadL",+this.value)')+
+      srow('loadC','سعة C (μF)',1,1000,E.S.loadC,'μF','E.set("loadC",+this.value)'));},
+    rkeys:['Vs','freq','Vt','Ia','Z','R','Xl','Xc','pf','pfA','P','Q','S'],
+    rlbls:{Vs:'Vs V',freq:'f Hz',Vt:'Vt V',Ia:'Ia A',Z:'Z Ω',R:'R Ω',Xl:'XL Ω',Xc:'XC Ω',pf:'cosφ',pfA:'φ°',P:'P W',Q:'Q VAR',S:'S VA'},
+  },
+  ac3:{name:'AC ثلاثي الأطوار',badge:'AC 3Φ',color:'#cc44ff',
+    devs:[
+      {t:'ac-src',x:20,y:20,c:{lbl:'3Φ PSU #1',V:380,F:50,ph:3}},
+      {t:'ac-src',x:20,y:225,c:{lbl:'3Φ PSU #2',V:220,F:50,ph:3}},
+      {t:'ac-fix',x:205,y:20,c:{lbl:'3Φ Fixed #1',V:380,F:50}},
+      {t:'ac-fix',x:205,y:165,c:{lbl:'3Φ Fixed #2',V:220,F:50}},
+      {t:'vm-ac',x:360,y:20,c:{lbl:'V-L1',rng:500}},
+      {t:'vm-ac',x:360,y:195,c:{lbl:'V-L2',rng:500}},
+      {t:'am-ac',x:495,y:20,c:{lbl:'A-L1',rng:10}},
+      {t:'am-ac',x:495,y:195,c:{lbl:'A-L2',rng:10}},
+      {t:'watt',x:625,y:20,c:{lbl:'P-3Φ',rng:5000}},
+      {t:'load-panel',x:790,y:20,c:{lbl:'3Φ LOAD'}},
+    ],
+    settingsHTML(){return sg('⌬ 3Φ',
+      srow('acV1','الجهد الخطي VL (V)',0,600,E.S.acV1,'V','E.set("acV1",+this.value)')+
+      srow('acF1','التردد (Hz)',10,200,E.S.acF1,'Hz','E.set("acF1",+this.value)')+
+      srow('loadR','R (Ω)',1,2000,E.S.loadR,'Ω','E.set("loadR",+this.value)')+
+      srow('loadL','L (mH)',1,500,E.S.loadL,'mH','E.set("loadL",+this.value)')+
+      srow('loadC','C (μF)',1,500,E.S.loadC,'μF','E.set("loadC",+this.value)')+
+      srow('pfA','زاوية φ°',-80,80,E.S.pfA,'°','E.set("pfA",+this.value)'));},
+    rkeys:['Vl','Vph','freq','Ia','Z','pf','pfA','P','Q','S'],
+    rlbls:{Vl:'VL V',Vph:'Vφ V',freq:'f Hz',Ia:'Ia A',Z:'Z Ω',pf:'cosφ',pfA:'φ°',P:'P W (3Φ)',Q:'Q VAR',S:'S VA'},
+  },
+  ind:{name:'محرك حثي',badge:'INDUCTION',color:'#ff6600',
+    devs:[
+      {t:'ac-src',x:20,y:20,c:{lbl:'AC PSU #1',V:220,F:50,ph:3}},
+      {t:'ac-src',x:20,y:225,c:{lbl:'AC PSU #2',V:220,F:50,ph:3}},
+      {t:'ac-fix',x:205,y:20,c:{lbl:'Grid 380V',V:380,F:50}},
+      {t:'ac-fix',x:205,y:165,c:{lbl:'Variable AC',V:220,F:50}},
+      {t:'vm-ac',x:360,y:20,c:{lbl:'V-AC #1',rng:500}},
+      {t:'vm-ac',x:360,y:195,c:{lbl:'V-AC #2',rng:500}},
+      {t:'am-ac',x:495,y:20,c:{lbl:'A-Stator #1',rng:20}},
+      {t:'am-ac',x:495,y:195,c:{lbl:'A-Stator #2',rng:20}},
+      {t:'watt',x:625,y:20,c:{lbl:'P-INPUT',rng:5000}},
+      {t:'ind-motor',x:790,y:60,c:{lbl:'IND MOTOR'}},
+      {t:'load-panel',x:790,y:295,c:{lbl:'Load Panel'}},
+    ],
+    settingsHTML(){return sg('〜 محرك حثي',
+      srow('acV1','الجهد (V)',0,500,E.S.acV1,'V','E.set("acV1",+this.value)')+
+      srow('acF1','التردد (Hz)',10,200,E.S.acF1,'Hz','E.set("acF1",+this.value)')+
+      srow2('slip','الانزلاق s (%)',0.1,100,E.S.slip*100,'%','E.set("slip",+this.value/100)',true,.1)+
+      srow('loadR','حمل R (Ω)',1,2000,E.S.loadR,'Ω','E.set("loadR",+this.value)'));},
+    rkeys:['Vs','freq','ns','nr','slip','Ia','pf','pfA','Pair','Pm','torq','Tmx','eta','P','Q','S'],
+    rlbls:{Vs:'Vs V',freq:'f Hz',ns:'ns RPM',nr:'nr RPM',slip:'s %',Ia:'Ia A',pf:'cosφ',pfA:'φ°',Pair:'Pair W',Pm:'Pmech W',torq:'T N·m',Tmx:'Tmax N·m',eta:'η%',P:'P W',Q:'Q VAR',S:'S VA'},
+  },
+  sync:{name:'مولد/محرك تزامني',badge:'SYNCHRONOUS',color:'#00cc55',
+    devs:[
+      {t:'dc-src',x:20,y:20,c:{lbl:'DC PSU #1',V:220}},
+      {t:'dc-src',x:20,y:215,c:{lbl:'DC PSU #2',V:110}},
+      {t:'ac-fix',x:200,y:20,c:{lbl:'Grid AC 3Φ',V:380,F:50}},
+      {t:'ac-fix',x:200,y:165,c:{lbl:'Excitation',V:24,F:50}},
+      {t:'vm-dc',x:355,y:20,c:{lbl:'V-DC #1',rng:300}},
+      {t:'vm-dc',x:355,y:195,c:{lbl:'V-DC #2',rng:300}},
+      {t:'vm-ac',x:488,y:20,c:{lbl:'V-AC #1',rng:500}},
+      {t:'vm-ac',x:488,y:195,c:{lbl:'V-AC #2',rng:500}},
+      {t:'am-dc',x:620,y:20,c:{lbl:'If-DC #1',rng:5}},
+      {t:'am-dc',x:620,y:195,c:{lbl:'If-DC #2',rng:5}},
+      {t:'am-ac',x:752,y:20,c:{lbl:'Ia-AC #1',rng:10}},
+      {t:'am-ac',x:752,y:195,c:{lbl:'Ia-AC #2',rng:10}},
+      {t:'watt',x:885,y:20,c:{lbl:'P-3Φ',rng:5000}},
+      {t:'rheo',x:885,y:215,c:{lbl:'Field Rheo',val:50}},
+      {t:'dc-motor',x:290,y:430,c:{lbl:'DC MOTOR (Prime Mover)'}},
+      {t:'sync-gen',x:520,y:430,c:{lbl:'SYNC GENERATOR',poles:4}},
+      {t:'load-panel',x:750,y:430,c:{lbl:'3Φ Load'}},
+    ],
+    settingsHTML(){return sg('◎ تزامني',
+      srow('dcV1','الجهد DC (V)',0,300,E.S.dcV1,'V','E.set("dcV1",+this.value)')+
+      srow2('If','تيار التحريض If (A)',0,8,E.S.If,'A','E.set("If",+this.value)',true,.1)+
+      srow('speed','السرعة (RPM)',0,3000,E.S.speed,'RPM','E.set("speed",+this.value)')+
+      srow('pfA','زاوية φ°',-80,80,E.S.pfA,'°','E.set("pfA",+this.value)')+
+      srow('rh1','مقاومة تحريض (Ω)',0,500,E.S.rh1,'Ω','E.set("rh1",+this.value)')+
+      srow('loadR','R (Ω)',1,2000,E.S.loadR,'Ω','E.set("loadR",+this.value)')+
+      srow('loadL','L (mH)',1,500,E.S.loadL,'mH','E.set("loadL",+this.value)')+
+      srow('loadC','C (μF)',1,500,E.S.loadC,'μF','E.set("loadC",+this.value)'));},
+    rkeys:['n','If','Ef','Vt','Ia','pf','pfA','P','Q','S','freq','delta','eta','Vdc','dcI'],
+    rlbls:{n:'n RPM',If:'If A',Ef:'Ef V',Vt:'Vt V',Ia:'Ia A',pf:'cosφ',pfA:'φ°',P:'P W',Q:'Q VAR',S:'S VA',freq:'f Hz',delta:'δ°',eta:'η%',Vdc:'Vdc V',dcI:'Idc A'},
+  },
+};
+
+/* ── Settings HTML helpers ── */
+function sg(title,rows){return`<div class="sg"><div class="sg-title">${title}</div>${rows}</div>`}
+function srow(k,l,mn,mx,v,u,oc){
+  const d=Math.round(v);
+  return`<div class="sg-row"><div class="sg-lbl"><span>${l}</span><span class="sg-val" id="sl-${k}">${d} ${u}</span></div>
+  <div class="sg-ctrl">
+    <input type="range" class="sg-sl" min="${mn}" max="${mx}" value="${v}" oninput="updSl('${k}','${u}',this.value);${oc}">
+    <input type="text" class="sg-inp" value="${d}" id="inp-${k}" onchange="setSI('${k}','${u}',${mn},${mx},false,this.value);${oc}">
+  </div></div>`;
+}
+function srow2(k,l,mn,mx,v,u,oc,fl,st){
+  const d=fl?parseFloat(v).toFixed(2):Math.round(v);
+  return`<div class="sg-row"><div class="sg-lbl"><span>${l}</span><span class="sg-val" id="sl-${k}">${d} ${u}</span></div>
+  <div class="sg-ctrl">
+    <input type="range" class="sg-sl" min="${mn}" max="${mx}" value="${v}" step="${st||1}" oninput="updSl('${k}','${u}',this.value,${fl});${oc}">
+    <input type="text" class="sg-inp" value="${d}" id="inp-${k}" onchange="setSI('${k}','${u}',${mn},${mx},${fl},this.value);${oc}">
+  </div></div>`;
+}
+function updSl(k,u,v,fl=false){
+  const d=fl?parseFloat(v).toFixed(2):Math.round(v);
+  const l=document.getElementById('sl-'+k),i=document.getElementById('inp-'+k);
+  if(l)l.textContent=d+' '+u;if(i)i.value=d;
+}
+function setSI(k,u,mn,mx,fl,v){
+  let n=parseFloat(v);if(isNaN(n))return;
+  n=Math.min(Math.max(n,mn),mx);
+  const d=fl?n.toFixed(2):Math.round(n);
+  const l=document.getElementById('sl-'+k),i=document.getElementById('inp-'+k);
+  if(l)l.textContent=d+' '+u;if(i)i.value=d;
+  document.querySelectorAll('input[type=range]').forEach(s=>{
+    if(s.getAttribute('oninput')&&s.getAttribute('oninput').includes(`"${k}"`))s.value=n;
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   CANVAS RENDERING
+═══════════════════════════════════════════════════════ */
+let oscCH=3;
+function setOCH(ch){oscCH=ch;document.querySelectorAll('.osc-btn').forEach((b,i)=>b.classList.toggle('active',i===ch-1));}
+
+function drawOsc(){
+  const cvs=document.getElementById('mini-osc');if(!cvs)return;
+  const ctx=cvs.getContext('2d');const W=cvs.width,H=cvs.height;
+  const c=E.get();const dark=!document.body.classList.contains('light');
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(0,60,0,.45)';ctx.lineWidth=.5;
+  for(let i=1;i<8;i++){ctx.beginPath();ctx.moveTo(i*W/8,0);ctx.lineTo(i*W/8,H);ctx.stroke();}
+  for(let i=1;i<6;i++){ctx.beginPath();ctx.moveTo(0,i*H/6);ctx.lineTo(W,i*H/6);ctx.stroke();}
+  if(!E.S.running||!c.wV)return;
+  const t0=E.S.time,f=parseFloat(c.freq_hz||50),per=1/f;
+  const Vpk=parseFloat(c.Vt||c.Vs||c.Vl||c.Vdc||220)*Math.SQRT2;
+  const Ipk=parseFloat(c.Ia||1)*Math.SQRT2;
+  function dw(fn,col,sc){
+    ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.beginPath();
+    for(let px=0;px<W;px++){const t=t0+(px/W)*per*3;const y=H/2-fn(t)*sc;
+      px===0?ctx.moveTo(px,Math.max(3,Math.min(H-3,y))):ctx.lineTo(px,Math.max(3,Math.min(H-3,y)));}
+    ctx.stroke();
+  }
+  if(oscCH===1||oscCH===3)dw(c.wV,'#00ff44',(H/2-5)/(Vpk||1));
+  if((oscCH===2||oscCH===3)&&c.wI)dw(c.wI,'#ffaa00',(H/2-5)/(Ipk||1));
+  ctx.font='8px Share Tech Mono';
+  if(oscCH===1||oscCH===3){ctx.fillStyle='#00ff44';ctx.fillText('CH1:V',3,10);}
+  if(oscCH===2||oscCH===3){ctx.fillStyle='#ffaa00';ctx.fillText('CH2:I',3,20);}
+}
+
+function drawMPhasor(){
+  const cvs=document.getElementById('mini-phasor');if(!cvs)return;
+  const ctx=cvs.getContext('2d');const W=cvs.width,H=cvs.height,cx=W/2,cy=H/2+8;
+  const dark=!document.body.classList.contains('light');
+  ctx.fillStyle=dark?'#04080f':'#f0f4fa';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=dark?'rgba(0,80,50,.25)':'rgba(0,80,50,.2)';ctx.lineWidth=.7;
+  [30,55,75].forEach(r=>{ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();});
+  ctx.strokeStyle=dark?'rgba(80,80,80,.35)':'rgba(120,120,120,.35)';ctx.lineWidth=.7;
+  ctx.beginPath();ctx.moveTo(cx-85,cy);ctx.lineTo(cx+85,cy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx,cy-78);ctx.lineTo(cx,cy+28);ctx.stroke();
+  const c=E.get();if(!E.S.running||!c.phasor)return;
+  const p=c.phasor,mx=Math.max(p.Vt,p.Ef||1,1),sc=72/mx;
+  function ar(x1,y1,x2,y2,col,lw=2){
+    ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    const a=Math.atan2(y2-y1,x2-x1);
+    ctx.beginPath();ctx.moveTo(x2,y2);
+    ctx.lineTo(x2-7*Math.cos(a-.4),y2-7*Math.sin(a-.4));
+    ctx.lineTo(x2-7*Math.cos(a+.4),y2-7*Math.sin(a+.4));
+    ctx.closePath();ctx.fill();
+  }
+  const phi=p.phi||0,delta=p.delta||0;
+  if(p.Vt>0)ar(cx,cy,cx+p.Vt*sc,cy,'#ff3333');
+  if(p.Ia>0){const is=Math.min(p.Ia*15,70);ar(cx,cy,cx+is*Math.cos(-phi),cy+is*Math.sin(-phi),'#ffcc00',1.5);}
+  if(p.Ef>0)ar(cx,cy,cx+p.Ef*sc*Math.cos(delta),cy-p.Ef*sc*Math.sin(delta),'#3399ff');
+  if(p.three){const a=-2*Math.PI/3;ar(cx,cy,cx+p.Vt*sc*Math.cos(a),cy+p.Vt*sc*Math.sin(a),'#ffcc0066',1);ar(cx,cy,cx+p.Vt*sc*Math.cos(-a),cy+p.Vt*sc*Math.sin(-a),'#ff660066',1);}
+  if(Math.abs(phi)>.05){ctx.strokeStyle='rgba(255,204,0,.4)';ctx.lineWidth=1;ctx.setLineDash([2,3]);
+    ctx.beginPath();ctx.arc(cx,cy,28,Math.min(-phi,0),Math.max(-phi,0));ctx.stroke();ctx.setLineDash([]);}
+  ctx.font='8px Share Tech Mono';
+  if(p.Vt>0){ctx.fillStyle='#ff3333';ctx.fillText('Vt',cx+p.Vt*sc+3,cy-3);}
+  if(p.Ef>0){ctx.fillStyle='#3399ff';ctx.fillText('Ef',cx+p.Ef*sc*Math.cos(delta)+3,cy-p.Ef*sc*Math.sin(delta)-3);}
+}
+
+function drawBigPhasor(cid){
+  const cvs=document.getElementById(cid);if(!cvs)return;
+  const ctx=cvs.getContext('2d');const W=cvs.width,H=cvs.height,cx=W/2,cy=H/2+15;
+  const dark=!document.body.classList.contains('light');
+  ctx.fillStyle=dark?'#040810':'#f5f8ff';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=dark?'rgba(0,80,50,.2)':'rgba(0,80,50,.15)';ctx.lineWidth=.8;
+  [50,100,150,200].forEach(r=>{ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();});
+  ctx.strokeStyle=dark?'rgba(80,80,80,.4)':'rgba(120,120,120,.3)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(28,cy);ctx.lineTo(W-28,cy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx,28);ctx.lineTo(cx,H-20);ctx.stroke();
+  const c=E.get(),p=c.phasor;
+  if(!p||!E.S.running){ctx.fillStyle=dark?'#3a5060':'#6080a0';ctx.font='14px Tajawal';ctx.textAlign='center';ctx.fillText('شغّل التجربة لعرض مخطط المتجهات',cx,cy);ctx.textAlign='start';return;}
+  const mx=Math.max(p.Vt,p.Ef||1,1),sc=175/mx,phi=p.phi||0,delta=p.delta||0;
+  function ba(x1,y1,x2,y2,col,lw,lbl){
+    ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    const a=Math.atan2(y2-y1,x2-x1);
+    ctx.beginPath();ctx.moveTo(x2,y2);
+    ctx.lineTo(x2-11*Math.cos(a-.35),y2-11*Math.sin(a-.35));
+    ctx.lineTo(x2-11*Math.cos(a+.35),y2-11*Math.sin(a+.35));
+    ctx.closePath();ctx.fill();
+    if(lbl){ctx.font='bold 11px Share Tech Mono';ctx.fillText(lbl,x2+7,y2+4);}
+  }
+  ba(cx,cy,cx+p.Vt*sc,cy,'#ff3333',3,`Vt=${p.Vt.toFixed(0)}V`);
+  const is=Math.min(p.Ia*40,155);
+  ba(cx,cy,cx+is*Math.cos(-phi),cy+is*Math.sin(-phi),'#ffcc00',2.5,`Ia=${p.Ia.toFixed(2)}A`);
+  if(p.Ef){ba(cx,cy,cx+p.Ef*sc*Math.cos(delta),cy-p.Ef*sc*Math.sin(delta),'#3399ff',3,`Ef=${p.Ef.toFixed(0)}V`);}
+  if(p.Xs){const dx=p.Ia*p.Xs*sc;ba(cx+p.Vt*sc,cy,cx+p.Vt*sc-dx*Math.sin(phi),cy-dx*Math.cos(phi),'#00cc55',2,'jXsIa');}
+  if(p.three){const a1=-2*Math.PI/3,a2=2*Math.PI/3;
+    ba(cx,cy,cx+p.Vt*sc*Math.cos(a1),cy+p.Vt*sc*Math.sin(a1),'#ffcc0088',2,'Vb');
+    ba(cx,cy,cx+p.Vt*sc*Math.cos(a2),cy+p.Vt*sc*Math.sin(a2),'#ff660088',2,'Vc');}
+  if(Math.abs(phi)>.05){ctx.strokeStyle='rgba(255,204,0,.4)';ctx.lineWidth=1.5;ctx.setLineDash([3,4]);
+    ctx.beginPath();ctx.arc(cx,cy,44,Math.min(-phi,0),Math.max(-phi,0));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#ffcc00';ctx.font='10px Share Tech Mono';
+    ctx.fillText(`φ=${Math.abs(phi*180/Math.PI).toFixed(1)}°`,cx+47,cy-6);}
+}
+
+let currentChartType='occ';
+function drawChart(type,cid){
+  currentChartType=type;
+  const cvs=document.getElementById(cid);if(!cvs)return;
+  const ctx=cvs.getContext('2d');const W=cvs.width,H=cvs.height;
+  const pd={l:58,r:28,t:38,b:48},pw=W-pd.l-pd.r,ph=H-pd.t-pd.b;
+  const dark=!document.body.classList.contains('light');
+  ctx.fillStyle=dark?'#040810':'#f5f8ff';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=dark?'rgba(20,40,60,.7)':'rgba(180,200,220,.8)';ctx.lineWidth=.7;
+  for(let i=0;i<=5;i++){
+    ctx.beginPath();ctx.moveTo(pd.l,pd.t+i*ph/5);ctx.lineTo(W-pd.r,pd.t+i*ph/5);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(pd.l+i*pw/5,pd.t);ctx.lineTo(pd.l+i*pw/5,H-pd.b);ctx.stroke();
+  }
+  ctx.strokeStyle=dark?'#1a2a3a':'#a0b8cc';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(pd.l,pd.t);ctx.lineTo(pd.l,H-pd.b);ctx.lineTo(W-pd.r,H-pd.b);ctx.stroke();
+  const tc=dark?'#3a5060':'#506070';
+
+  function crv(pts,col,lw=2.5){
+    if(!pts||!pts.length)return;
+    const xmn=pts[0].x,xmx=pts[pts.length-1].x;
+    const ymx=Math.max(...pts.map(p=>p.y))*1.05||1;
+    ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();
+    pts.forEach((p,i)=>{const px=pd.l+(p.x-xmn)/(xmx-xmn)*pw,py=(H-pd.b)-(p.y/ymx)*ph;
+      i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);});
+    ctx.stroke();return{xmn,xmx,ymx};
+  }
+
+  function opPt(pts,xop){
+    if(!pts||!pts.length)return;
+    const xmn=pts[0].x,xmx=pts[pts.length-1].x,ymx=Math.max(...pts.map(p=>p.y))*1.05||1;
+    const idx=Math.min(Math.round((xop-xmn)/(xmx-xmn)*(pts.length-1)),pts.length-1);
+    const p=pts[Math.max(0,idx)];if(!p)return;
+    const px=pd.l+(p.x-xmn)/(xmx-xmn)*pw,py=(H-pd.b)-(p.y/ymx)*ph;
+    ctx.fillStyle='#ffcc00';ctx.beginPath();ctx.arc(px,py,6,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#ffcc00';ctx.font='9px Share Tech Mono';ctx.fillText('Q',px+8,py-5);
+    ctx.strokeStyle='rgba(255,204,0,.3)';ctx.lineWidth=1;ctx.setLineDash([3,4]);
+    ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px,H-pd.b);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(pd.l,py);ctx.stroke();ctx.setLineDash([]);
+  }
+
+  function lbls(ti,xl,yl){
+    ctx.fillStyle=dark?'#8899aa':'#405060';ctx.font='bold 12px Tajawal';ctx.textAlign='center';
+    ctx.fillText(ti,W/2,22);ctx.textAlign='start';
+    ctx.fillStyle=tc;ctx.font='10px Tajawal';ctx.textAlign='center';
+    ctx.fillText(xl,W/2,H-6);ctx.textAlign='start';
+    ctx.save();ctx.translate(13,H/2+40);ctx.rotate(-Math.PI/2);ctx.textAlign='center';
+    ctx.fillText(yl,0,0);ctx.restore();
+  }
+
+  if(type==='occ'){const pts=E.getOCC();crv(pts,'#3399ff');opPt(pts,E.S.If);lbls('Open Circuit Characteristic (OCC)','If (A)','Ef (V)');}
+  else if(type==='scc'){const pts=E.getSCC();crv(pts,'#ff6633');opPt(pts,E.S.If);lbls('Short Circuit Characteristic (SCC)','If (A)','Ia (A)');}
+  else if(type==='vr'){
+    const cvs2=E.getVR();cvs2.forEach(cv=>crv(cv.pts,cv.col));
+    ctx.font='9px Share Tech Mono';cvs2.forEach((cv,i)=>{ctx.fillStyle=cv.col;ctx.fillRect(W-125,42+i*19,15,3);ctx.fillText(cv.lbl,W-106,42+i*19+4);});
+    lbls('Voltage Regulation','Ia (A)','Vt (V)');
+  }
+  else if(type==='ts'){const pts=E.getTS();crv(pts,'#ff6600');lbls('Torque-Speed Characteristic','Speed (RPM)','Torque (N·m)');}
+  else if(type==='eff'){const pts=E.getEff();crv(pts,'#00ffcc');lbls('Efficiency Curve','P output (W)','η (%)');}
+  else if(type==='ptri'){
+    const c=E.get(),P=parseFloat(c.P||0),Q=parseFloat(c.Q||0),S=parseFloat(c.S||0);
+    const cx2=W/2,cy2=H/2,sc=Math.max(S,1),sx=P/sc*170,sy=-Q/sc*130;
+    ctx.strokeStyle='#ff3333';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx2,cy2);ctx.lineTo(cx2+sx,cy2);ctx.stroke();
+    ctx.strokeStyle='#3399ff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx2+sx,cy2);ctx.lineTo(cx2+sx,cy2+sy);ctx.stroke();
+    ctx.strokeStyle='#00cc55';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx2,cy2);ctx.lineTo(cx2+sx,cy2+sy);ctx.stroke();
+    ctx.font='bold 11px Share Tech Mono';
+    ctx.fillStyle='#ff3333';ctx.fillText(`P=${Math.round(P)}W`,cx2+sx/2-20,cy2+14);
+    ctx.fillStyle='#3399ff';ctx.fillText(`Q=${Math.round(Q)}VAR`,cx2+sx+5,cy2+sy/2);
+    ctx.fillStyle='#00cc55';ctx.fillText(`S=${Math.round(S)}VA`,cx2+sx/2-40,cy2+sy/2-5);
+    ctx.fillStyle=dark?'#8899aa':'#405060';ctx.font='bold 12px Tajawal';ctx.textAlign='center';ctx.fillText('مثلث القدرة — Power Triangle',W/2,22);ctx.textAlign='start';
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   DEVICE SETTINGS POPUP
+═══════════════════════════════════════════════════════ */
+let curDevId=null;
+function openDS(id){
+  curDevId=id;const d=BS.all().get(id);if(!d)return;
+  const def=DEVS[d.type],cfg=BS.cfg(id);
+  document.getElementById('pop-title').textContent='⚙ إعدادات: '+def.name;
+  document.getElementById('pop-body').innerHTML=def.fields.map(f=>{
+    const v=cfg[f.k]!==undefined?cfg[f.k]:(def.defs[f.k]||'');
+    if(f.t==='text')return`<div class="pf"><label>${f.l}</label><input type="text" id="pf-${f.k}" value="${v}"></div>`;
+    if(f.t==='num')return`<div class="pf"><label>${f.l}</label><input type="number" id="pf-${f.k}" value="${v}" min="${f.mn||0}" max="${f.mx||1e9}"></div>`;
+    if(f.t==='range')return`<div class="pf"><label>${f.l}: <span id="pfl-${f.k}" style="color:var(--ac5);font-family:'Share Tech Mono'">${v}</span></label>
+      <div class="pf-row">
+        <input type="range" id="pf-${f.k}" value="${v}" min="${f.mn}" max="${f.mx}" step="${f.st||1}" oninput="document.getElementById('pfl-${f.k}').textContent=this.value;document.getElementById('pfn-${f.k}').value=this.value">
+        <input type="number" id="pfn-${f.k}" value="${v}" min="${f.mn}" max="${f.mx}" style="width:60px" oninput="document.getElementById('pf-${f.k}').value=this.value;document.getElementById('pfl-${f.k}').textContent=this.value">
+      </div></div>`;
+    if(f.t==='sel')return`<div class="pf"><label>${f.l}</label><select id="pf-${f.k}">${f.opts.map(o=>`<option value="${o}"${o==v?' selected':''}>${o}</option>`).join('')}</select></div>`;
+    return'';
+  }).join('');
+  document.getElementById('dev-pop').style.display='flex';
+}
+function applyDev(){
+  if(!curDevId)return;const d=BS.all().get(curDevId);if(!d)return;
+  const def=DEVS[d.type];
+  def.fields.forEach(f=>{
+    const el=document.getElementById('pf-'+f.k);if(!el)return;
+    const v=f.t==='text'?el.value:parseFloat(el.value);
+    BS.setCfg(curDevId,f.k,v);
+  });
+  closeDevPop();ntf('تم تطبيق الإعدادات','s');
+}
+function closeDevPop(e){if(e&&e.target!==document.getElementById('dev-pop'))return;document.getElementById('dev-pop').style.display='none';curDevId=null;}
+
+/* ═══════════════════════════════════════════════════════
+   FULL OVERLAY VIEWS
+═══════════════════════════════════════════════════════ */
+let foType=null;
+function openFO(type){
+  foType=type;const ov=document.getElementById('fo');
+  const body=document.getElementById('fo-body');const title=document.getElementById('fo-title');const tabs=document.getElementById('fo-tabs');
+  ov.style.display='flex';
+  if(type==='pha'){
+    title.textContent='مخطط المتجهات — Phasor Diagram';tabs.innerHTML='';
+    const dark=!document.body.classList.contains('light');
+    body.innerHTML=`<canvas id="bpha" width="580" height="480" style="background:${dark?'#040810':'#f5f8ff'};border-radius:6px;border:1px solid var(--br1)"></canvas>
+      <div style="display:flex;gap:14px;margin-top:8px;font-family:'Share Tech Mono';font-size:11px;flex-wrap:wrap;justify-content:center">
+        <span style="color:#ff3333">▬ Vt</span><span style="color:#3399ff">▬ Ef</span><span style="color:#ffcc00">▬ Ia</span><span style="color:#00cc55">▬ jXsIa</span>
+      </div>`;
+    drawBigPhasor('bpha');
+    if(E.S.running){const lp=()=>{if(foType!=='pha')return;drawBigPhasor('bpha');requestAnimationFrame(lp);};requestAnimationFrame(lp);}
+  } else if(type==='cht'){
+    const m=E.S.mode, isInd=m==='ind';
+    const ctypes=isInd?[['occ','OCC'],['scc','SCC'],['ts','T-S'],['eff','كفاءة'],['ptri','مثلث P']]
+      :[['occ','OCC'],['scc','SCC'],['vr','VR'],['eff','كفاءة'],['ptri','مثلث P']];
+    title.textContent='منحنيات الخصائص — Characteristics';
+    tabs.innerHTML=ctypes.map(([t,l],i)=>`<button class="fo-tab${i===0?' active':''}" onclick="swCht('${t}',this)">${l}</button>`).join('');
+    const dark=!document.body.classList.contains('light');
+    body.innerHTML=`<canvas id="bcht" width="680" height="400" style="background:${dark?'#040810':'#f5f8ff'};border-radius:6px;border:1px solid var(--br1)"></canvas>`;
+    drawChart(ctypes[0][0],'bcht');
+  } else if(type==='osc'){
+    title.textContent='أوسيلوسكوب — Oscilloscope';
+    tabs.innerHTML=`<button class="fo-tab active" onclick="setFOCH(1,this)">CH1 (V)</button><button class="fo-tab" onclick="setFOCH(2,this)">CH2 (I)</button><button class="fo-tab" onclick="setFOCH(3,this)">V+I</button>`;
+    body.innerHTML=`<canvas id="bosc" width="680" height="400" style="background:#000;border-radius:6px;border:1px solid var(--br1)"></canvas>`;
+    const lp=()=>{if(foType!=='osc')return;drawBigOsc('bosc');requestAnimationFrame(lp);};requestAnimationFrame(lp);
+  }
+}
+function closeFO(){foType=null;document.getElementById('fo').style.display='none';}
+function swCht(t,btn){document.querySelectorAll('.fo-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');drawChart(t,'bcht');}
+function setFOCH(ch,btn){oscCH=ch;document.querySelectorAll('.fo-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+
+function drawBigOsc(cid){
+  const cvs=document.getElementById(cid);if(!cvs)return;
+  const ctx=cvs.getContext('2d');const W=cvs.width,H=cvs.height;
+  const c=E.get();
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(0,60,0,.5)';ctx.lineWidth=.5;
+  for(let i=1;i<10;i++){ctx.beginPath();ctx.moveTo(i*W/10,0);ctx.lineTo(i*W/10,H);ctx.stroke();}
+  for(let i=1;i<8;i++){ctx.beginPath();ctx.moveTo(0,i*H/8);ctx.lineTo(W,i*H/8);ctx.stroke();}
+  if(!E.S.running||!c.wV)return;
+  const t0=E.S.time,f=parseFloat(c.freq_hz||50),per=1/f;
+  const Vpk=parseFloat(c.Vt||c.Vs||c.Vl||220)*Math.SQRT2,Ipk=parseFloat(c.Ia||1)*Math.SQRT2;
+  function dw(fn,col,sc){ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();
+    for(let px=0;px<W;px++){const t=t0+(px/W)*per*4;const y=H/2-fn(t)*sc;
+      px===0?ctx.moveTo(px,Math.max(5,Math.min(H-5,y))):ctx.lineTo(px,Math.max(5,Math.min(H-5,y)));}
+    ctx.stroke();}
+  if(oscCH===1||oscCH===3)dw(c.wV,'#00ff44',(H/2-12)/(Vpk||1));
+  if((oscCH===2||oscCH===3)&&c.wI)dw(c.wI,'#ffaa00',(H/2-12)/(Ipk||1));
+  ctx.font='11px Share Tech Mono';
+  if(oscCH===1||oscCH===3){ctx.fillStyle='#00ff44';ctx.fillText(`CH1: V  peak=${Vpk.toFixed(1)}V  f=${f.toFixed(1)}Hz`,10,18);}
+  if(oscCH===2||oscCH===3){ctx.fillStyle='#ffaa00';ctx.fillText(`CH2: I  peak=${Ipk.toFixed(2)}A`,10,34);}
+}
+
+/* ═══════════════════════════════════════════════════════
+   REPORT GENERATOR
+═══════════════════════════════════════════════════════ */
+function genReport(){
+  const m=E.S.mode,cfg=MODES[m],c=E.get(),log=E.getLog(),now=new Date().toLocaleString('ar');
+  const units={Vt:'V',Vdc:'V',Vs:'V',Vl:'V',Vph:'V',Ef:'V',Ia:'A',If:'A',dcI:'A',P:'W',Q:'VAR',S:'VA',
+    pf:'—',pfA:'°',freq:'Hz',n:'RPM',ns:'RPM',nr:'RPM',slip:'%',eta:'%',torq:'N·m',delta:'°',Z:'Ω',R:'Ω',Xl:'Ω',Xc:'Ω',Pm:'W',Pi:'W',loss:'W'};
+  const rows=cfg.rkeys.map(k=>`<tr><td>${cfg.rlbls[k]||k}</td><td style="font-family:'Share Tech Mono';color:var(--ac5)">${c[k]||'—'}</td><td>${units[k]||'—'}</td></tr>`).join('');
+  const lRows=log.slice(-20).map(d=>`<tr>${Object.values(d).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
+  const lHdrs=log[0]?Object.keys(log[0]).map(k=>`<th>${k}</th>`).join(''):'';
+
+  const conc=genConc(c,m);
+  document.getElementById('rpt-body').innerHTML=`<div class="rpt">
+    <div class="rpt-title">تقرير التجربة — Experiment Report</div>
+    <div class="rpt-sub">ELab Pro v3.0 | طوّره: أبي ياسر | ${cfg.name} | ${now}</div>
+    <div class="rpt-sec"><h3>1. إعدادات التجربة</h3>
+      <table class="rpt-tbl"><tr><th>المعامل</th><th>القيمة</th><th>الوحدة</th></tr>
+        <tr><td>النمط</td><td>${cfg.name}</td><td>—</td></tr>
+        <tr><td>الجهد DC</td><td>${E.S.dcV1}</td><td>V</td></tr>
+        <tr><td>الجهد AC</td><td>${E.S.acV1}</td><td>V</td></tr>
+        <tr><td>التردد</td><td>${E.S.acF1}</td><td>Hz</td></tr>
+        ${m==='sync'?`<tr><td>السرعة</td><td>${E.S.speed}</td><td>RPM</td></tr><tr><td>If</td><td>${E.S.If}</td><td>A</td></tr>`:''}
+        ${m==='ind'?`<tr><td>الانزلاق</td><td>${(E.S.slip*100).toFixed(1)}</td><td>%</td></tr>`:''}
+      </table></div>
+    <div class="rpt-sec"><h3>2. النتائج المقاسة</h3>
+      <table class="rpt-tbl"><tr><th>الرمز</th><th>القيمة</th><th>الوحدة</th></tr>${rows}</table></div>
+    ${log.length?`<div class="rpt-sec"><h3>3. سجل البيانات (آخر 20 قراءة)</h3>
+      <div style="overflow-x:auto"><table class="rpt-tbl"><tr>${lHdrs}</tr>${lRows}</table></div></div>`:''}
+    <div class="rpt-sec"><h3>4. الاستنتاجات</h3><div class="rpt-concl">${conc}</div></div>
+  </div>`;
+  document.getElementById('rpt-modal').style.display='flex';
+}
+
+function genConc(c,m){
+  const lines=[];
+  if(m==='dc'){lines.push(`• الجهد المطبق: ${c.Vdc} V | تيار التحريض: ${c.If} A`);lines.push(`• القوة الكهرومغناطيسية Ef = ${c.Ef} V | التيار Ia = ${c.Ia} A`);lines.push(`• القدرة الميكانيكية = ${c.Pm} W | الكفاءة = ${c.eta}%`);}
+  else if(m==='sync'){lines.push(`• سرعة الدوران n = ${c.n} RPM | التردد f = ${c.freq} Hz`);lines.push(`• الجهد الناتج Vt = ${c.Vt} V | القوة الدافعة Ef = ${c.Ef} V`);lines.push(`• معامل القدرة cos φ = ${c.pf} | زاوية العزم δ = ${c.delta}°`);lines.push(`• P = ${c.P} W | Q = ${c.Q} VAR | η = ${c.eta}%`);}
+  else if(m==='ind'){lines.push(`• السرعة التزامنية ns = ${c.ns} RPM | سرعة الجريان nr = ${c.nr} RPM`);lines.push(`• الانزلاق s = ${c.slip}% | العزم T = ${c.torq} N·m`);lines.push(`• القدرة الميكانيكية = ${c.Pm} W | الكفاءة = ${c.eta}%`);}
+  else{lines.push(`• الجهد = ${c.Vt||c.Vl} V | التردد = ${c.freq} Hz`);lines.push(`• التيار = ${c.Ia} A | الممانعة Z = ${c.Z} Ω`);lines.push(`• P = ${c.P} W | Q = ${c.Q} VAR | cos φ = ${c.pf}`);}
+  return lines.join('<br>')||'قم بتشغيل التجربة لتوليد الاستنتاجات';
+}
+
+/* ═══════════════════════════════════════════════════════
+   MAIN APP LOGIC
+═══════════════════════════════════════════════════════ */
+let curMode=null, appZoom=1, viewMode='cir';
+
+function selectMode(m){
+  curMode=m;E.S.mode=m;
+  document.getElementById('modescreen').style.display='none';
+  document.getElementById('app').style.display='flex';
+  BS.clear();
+  const mc=MODES[m];
+  mc.devs.forEach(d=>BS.add(d.t,d.x,d.y,d.c));
+  document.getElementById('tb-mode').textContent=mc.badge;
+  document.getElementById('sb-m').textContent='📋 '+mc.name;
+  document.getElementById('set-content').innerHTML=mc.settingsHTML();
+  fillCompPalette(m);
+  setS('msg','تم تحميل '+mc.name+' — شغّل المصدر للبدء');
+  ntf('تم تحميل '+mc.name,'s');
+}
+
+function fillCompPalette(m){
+  const srcEl=document.getElementById('cg-src'),mtrEl=document.getElementById('cg-mtr'),machEl=document.getElementById('cg-mach');
+  srcEl.innerHTML='';mtrEl.innerHTML='';machEl.innerHTML='';
+  Object.entries(DEVS).forEach(([type,def])=>{
+    const el=document.createElement('div');
+    el.className='comp-item';el.dataset.devType=type;
+    el.innerHTML=`<div class="ci-icon">${def.icon}</div><div class="ci-name">${def.name}</div><div class="ci-sub">${def.sub}</div>`;
+    el.onclick=()=>placeDevice(type);
+    if(def.cat==='src')srcEl.appendChild(el);
+    else if(def.cat==='mtr')mtrEl.appendChild(el);
+    else machEl.appendChild(el);
+  });
+}
+
+let placingType=null;
+function placeDevice(type){
+  placingType=type;
+  setS('msg','انقر على البورد لوضع: '+DEVS[type].name+' (Esc للإلغاء)');
+  ntf('انقر على البورد لوضع القطعة','i');
+  document.getElementById('board-wrap').style.cursor='crosshair';
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('board-wrap').addEventListener('click',e=>{
+    if(!placingType)return;
+    const board=document.getElementById('board');
+    const br=board.getBoundingClientRect();
+    const x=Math.max(10,(e.clientX-br.left)/appZoom-10);
+    const y=Math.max(10,(e.clientY-br.top)/appZoom-10);
+    BS.add(placingType,x,y,{});
+    setS('msg','تم إضافة '+DEVS[placingType].name);
+    ntf('تم إضافة '+DEVS[placingType].name,'s');
+    placingType=null;document.getElementById('board-wrap').style.cursor='';
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&placingType){placingType=null;document.getElementById('board-wrap').style.cursor='';setS('msg','تم الإلغاء');}
+  });
+});
+
+function searchComps(q){
+  document.querySelectorAll('.comp-item').forEach(el=>{
+    const t=el.dataset.devType;
+    const def=DEVS[t];
+    const match=!q||def.name.includes(q)||def.sub.includes(q)||t.includes(q.toLowerCase());
+    el.classList.toggle('hidden',!match);
+  });
+}
+
+function togglePower(){
+  E.S.powered=!E.S.powered;
+  const btn=document.getElementById('pwrbtn');
+  const ip=document.getElementById('ind-p');
+  if(E.S.powered){btn.textContent='⏻ إيقاف';btn.classList.add('on');ip.classList.add('on');setS('p','🟢 تشغيل');ntf('تم تشغيل المصدر ⚡','s');}
+  else{E.stop();E.S.running=false;stopMachines();btn.textContent='⏻ تشغيل';btn.classList.remove('on');ip.classList.remove('on');setS('p','🔴 متوقف');ntf('تم إيقاف المصدر','w');}
+}
+
+function startExp(){
+  if(!E.S.powered){ntf('⚠ شغّل المصدر أولاً!','e');return;}
+  E.S.running=true;E.start();
+  document.getElementById('ind-r').classList.add('on');
+  setS('msg','التجربة تعمل...');ntf('▶ التجربة بدأت','s');
+}
+
+function stopExp(){
+  E.stop();E.S.running=false;stopMachines();
+  document.getElementById('ind-r').classList.remove('on');
+  setS('msg','التجربة متوقفة');
+}
+
+function stopMachines(){BS.all().forEach(d=>{const mc=d.el.querySelector('.mc');if(mc){mc.classList.remove('run-m','run-g');}});}
+
+function resetAll(){
+  stopExp();if(E.S.powered)togglePower();
+  clearWires();
+  if(curMode){const mc=MODES[curMode];E.S.dcV1=220;E.S.acV1=220;E.S.acF1=50;E.S.speed=1500;E.S.If=2;E.S.pfA=0;E.S.slip=.05;
+    E.S.loads={r1:false,r2:false,r3:false,l1:false,l2:false,c1:false,c2:false};
+    document.querySelectorAll('.lsw').forEach(s=>s.classList.remove('on'));
+    document.getElementById('set-content').innerHTML=mc.settingsHTML();}
+  E.clearLog();closeFO();ntf('تم إعادة الضبط','w');
+}
+
+function goMode(){stopExp();if(E.S.powered)togglePower();clearWires();BS.clear();document.getElementById('app').style.display='none';document.getElementById('modescreen').style.display='flex';curMode=null;}
+
+/* Tabs */
+function slTab(id){
+  document.querySelectorAll('.sl-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.sl-panel').forEach(p=>p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('pan-'+id).classList.add('active');
+}
+
+/* View */
+function setView(v){
+  viewMode=v;
+  document.querySelectorAll('.bt-btn[id^=vw-]').forEach(b=>b.classList.remove('active'));
+  document.getElementById('vw-'+v)?.classList.add('active');
+  if(v==='pha')openFO('pha');else if(v==='cht')openFO('cht');else if(v==='osc')openFO('osc');
+}
+
+/* Zoom */
+function zmB(f){
+  if(f===0)appZoom=1;else appZoom=Math.min(Math.max(appZoom*f,.4),2.5);
+  document.getElementById('board').style.transform=`scale(${appZoom})`;
+}
+
+/* Theme */
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  const isLight=document.body.classList.contains('light');
+  ['th-icon','th-app'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=isLight?'☀':'🌙';});
+  ntf(isLight?'وضع مضيء 🌟':'وضع مظلم 🌙','i');
+}
+
+/* Status helpers */
+function setS(k,v){const el=document.getElementById('sb-'+k);if(el)el.textContent=v;}
+
+/* Notifications */
+function ntf(msg,type='i'){
+  const el=document.createElement('div');el.className=`ntf ${type}`;el.textContent=msg;
+  document.getElementById('ntf').appendChild(el);
+  setTimeout(()=>{el.style.transition='opacity .4s';el.style.opacity='0';setTimeout(()=>el.remove(),400);},2300);
+}
+
+/* Export */
+function expCSV(){
+  const log=E.getLog();if(!log.length){ntf('لا توجد بيانات','w');return;}
+  const h=Object.keys(log[0]).join(',');const r=log.map(d=>Object.values(d).join(',')).join('\n');
+  dl('ELab.csv','text/csv',h+'\n'+r);ntf('تم تصدير CSV','s');
+}
+function expJSON(){
+  const log=E.getLog();if(!log.length){ntf('لا توجد بيانات','w');return;}
+  dl('ELab.json','application/json',JSON.stringify({mode:curMode,data:log},null,2));ntf('تم تصدير JSON','s');
+}
+function dl(n,t,c){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:t}));a.download=n;a.click();}
+function clearLog(){E.clearLog();ntf('تم مسح السجل','i');}
+
+/* Update live results */
+function updateResults(c){
+  if(!curMode)return;const cfg=MODES[curMode];
+  document.getElementById('res-tbl').innerHTML=cfg.rkeys.map(k=>`<div class="rt-row"><span class="rt-k">${cfg.rlbls[k]||k}</span><span class="rt-v">${c[k]||'—'}</span></div>`).join('');
+  document.getElementById('live-vals').innerHTML=cfg.rkeys.slice(0,10).map(k=>`<div class="lv-row"><span class="lv-k">${cfg.rlbls[k]||k}</span><span class="lv-v">${c[k]||'—'}</span></div>`).join('');
+  document.getElementById('log-prev').textContent=`سجل: ${E.getLog().length} نقطة`;
+  document.getElementById('tb-freq').textContent=`f: ${c.freq_hz||'50.0'} Hz`;
+  document.getElementById('tb-temp').textContent=`T: ${c.temp||'25'}°C`;
+}
+
+/* Engine listener */
+E.on(({computed})=>{
+  BS.tick(computed);drawOsc();drawMPhasor();updateResults(computed);
+  if(foType==='pha')drawBigPhasor('bpha');
+});
+
+/* Clock */
+function tick(){document.getElementById('clk').textContent=new Date().toLocaleTimeString('en-GB',{hour12:false});}
+setInterval(tick,1000);tick();
+
+/* ═══════════════════════════════════════════════════════
+   BOOT SEQUENCE
+═══════════════════════════════════════════════════════ */
+(()=>{
+  const fill=document.getElementById('bfill');
+  const msg=document.getElementById('bmsg');
+  const msgs=['تهيئة النظام...','تحميل محركات المحاكاة...','معايرة الأجهزة الافتراضية...','تحميل نماذج المحركات...','جاهز!'];
+  let i=0,pct=0;
+  const iv=setInterval(()=>{
+    pct=Math.min(pct+22,100);fill.style.width=pct+'%';
+    if(i<msgs.length)msg.textContent=msgs[i++];
+    if(pct>=100){clearInterval(iv);
+      setTimeout(()=>{
+        const b=document.getElementById('boot');
+        b.style.transition='opacity .5s';b.style.opacity='0';
+        setTimeout(()=>{b.style.display='none';document.getElementById('modescreen').style.display='flex';},500);
+      },300);
+    }
+  },480);
+})();
+
+initWires();
+</script>
+</body>
+</html>
